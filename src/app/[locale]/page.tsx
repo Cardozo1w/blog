@@ -1,71 +1,71 @@
 import { getTranslations } from "next-intl/server";
 import { getPosts } from "@/sanity/client";
-import { projects } from "@/lib/projects";
-import { Link } from "@/i18n/navigation";
 import { Hero } from "@/components/hero";
-import { SectionHeader } from "@/components/section-header";
+import { TechMarquee } from "@/components/tech-marquee";
 import { PostCard } from "@/components/post-card";
-import { ProjectGrid } from "@/components/project-grid";
+import { ServicesBento } from "@/components/services-bento";
 import { AboutSection } from "@/components/about-section";
-import { Reveal } from "@/components/motion";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [posts, t, tp] = await Promise.all([
+  const [posts, t, th] = await Promise.all([
     getPosts(locale),
-    getTranslations("Sections"),
-    getTranslations("Projects"),
+    getTranslations("Blog"),
+    getTranslations("HomePage"),
   ]);
-
-  const featured = projects
-    .filter((p) => p.featured)
-    .slice(0, 3)
-    .map((p) => ({ ...p, title: tp(`${p.key}Title`), description: tp(`${p.key}Description`) }));
+  const [featured, ...rest] = posts;
+  const labels = { minRead: t("minRead"), read: t("read"), featured: t("latest") };
 
   return (
-    <main>
+    <div className="flex min-h-screen flex-col">
       <Hero />
+      <TechMarquee title={th("stack")} />
 
-      <section id="blog" className="container py-20 md:py-28">
-        <SectionHeader index="01" label={t("writing")} title={t("writingTitle")} />
-        {posts.length ? (
-          <Reveal>
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((post) => (
-                <li key={post.slug.current}>
-                  <PostCard post={post} locale={locale} labels={{ minRead: t("minRead"), read: t("read") }} />
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      <section id="posts" className="container py-24 sm:py-32">
+        <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="mb-3 font-mono text-sm text-primary">{"// "}{t("eyebrow")}</p>
+            <h2 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+              {t("title")}
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">{t("description")}</p>
+          </div>
+          {posts.length > 0 && (
+            <span className="rounded-full border border-border px-4 py-1.5 font-mono text-sm text-muted-foreground">
+              {posts.length} {t("count")}
+            </span>
+          )}
+        </Reveal>
+
+        {featured ? (
+          <>
+            <Reveal>
+              <PostCard post={featured} locale={locale} featured labels={labels} />
+            </Reveal>
+            {rest.length > 0 && (
+              <Stagger as="ul" className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {rest.map((post) => (
+                  <StaggerItem as="li" key={post.slug.current}>
+                    <PostCard post={post} locale={locale} labels={labels} />
+                  </StaggerItem>
+                ))}
+              </Stagger>
+            )}
+          </>
         ) : (
-          <p className="text-muted-foreground">{t("empty")}</p>
+          <div className="rounded-3xl border border-dashed border-border p-16 text-center text-muted-foreground">
+            {t("empty")}
+          </div>
         )}
       </section>
 
-      <section id="projects" className="border-t">
-        <div className="container py-20 md:py-28">
-          <SectionHeader
-            index="02"
-            label={t("work")}
-            title={t("workTitle")}
-            action={
-              <Link href="/portfolio" className="label text-foreground hover:text-primary">
-                <span className="link-draw">{t("allWork")}</span> →
-              </Link>
-            }
-          />
-          <Reveal>
-            <ProjectGrid items={featured} labels={{ live: t("live"), code: t("code") }} />
-          </Reveal>
-        </div>
-      </section>
-
+      <ServicesBento />
       <AboutSection />
       <ContactSection />
       <Footer />
-    </main>
+    </div>
   );
 }

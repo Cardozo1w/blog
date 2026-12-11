@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -21,11 +21,9 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
 });
-const serif = Instrument_Serif({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -48,15 +46,18 @@ export async function generateMetadata({
       "Oscar Cardoso",
       "Fullstack Developer",
       "Desarrollador Fullstack",
-      "Drupal",
-      "PHP",
-      "React",
+      "Drupal Developer",
+      "Drupal headless",
       "Next.js",
+      "React",
+      "PHP",
     ],
     authors: [{ name: "Oscar Cardoso", url: SITE_URL }],
     creator: "Oscar Cardoso",
     metadataBase: new URL(SITE_URL),
-    alternates: { languages: { en: "/en", "es-MX": "/es-mx" } },
+    alternates: {
+      languages: { en: "/en", "es-MX": "/es-mx" },
+    },
     openGraph: {
       title,
       description,
@@ -84,7 +85,9 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -95,7 +98,7 @@ export default async function LocaleLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body id="top" className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`}>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-3WJHMT4J4Z" strategy="afterInteractive" />
         <Script
           id="gtag-init"

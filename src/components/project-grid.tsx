@@ -2,88 +2,122 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { ProjectCategory } from "@/lib/projects";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "./social-icons";
+import { Spotlight } from "./motion";
 import { cn } from "@/utils/cn";
 
-export type ProjectItem = {
-  key: string;
+export type Project = {
+  id: number;
   title: string;
   description: string;
   image: string;
   projectUrl?: string;
   sourceCodeUrl?: string;
-  stack: string[];
-  category: ProjectCategory;
+  technologies: string[];
+  category: "drupal" | "web" | "app";
 };
 
-type Labels = { live: string; code: string; filters?: Record<"all" | ProjectCategory, string> };
+type Labels = { all: string; drupal: string; web: string; app: string; view: string; source: string };
 
-export function ProjectGrid({ items, labels }: { items: ProjectItem[]; labels: Labels }) {
-  const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
-  const visible = filter === "all" ? items : items.filter((i) => i.category === filter);
-  const filterKeys = labels.filters
-    ? (["all", "drupal", "web", "app"] as const).filter((f) => f === "all" || items.some((i) => i.category === f))
-    : [];
+export function ProjectGrid({ projects, labels }: { projects: Project[]; labels: Labels }) {
+  const [filter, setFilter] = useState<"all" | Project["category"]>("all");
+  const filters = (["all", "drupal", "web", "app"] as const).filter(
+    (f) => f === "all" || projects.some((p) => p.category === f)
+  );
+  const visible = filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <div>
-      {labels.filters && (
-        <div className="mb-8 flex flex-wrap gap-2">
-          {filterKeys.map((f) => (
+    <LayoutGroup>
+      <div className="mb-10 flex flex-wrap gap-2">
+        {filters.map((f) => {
+          const active = f === filter;
+          const count = f === "all" ? projects.length : projects.filter((p) => p.category === f).length;
+          return (
             <button
               key={f}
               type="button"
               onClick={() => setFilter(f)}
               className={cn(
-                "border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
-                f === filter
-                  ? "border-foreground bg-foreground text-background"
-                  : "text-muted-foreground hover:border-foreground/50 hover:text-foreground"
+                "relative rounded-full border px-5 py-2 text-sm font-semibold transition-colors",
+                active ? "border-transparent text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground"
               )}
             >
-              {labels.filters![f]}
+              {active && (
+                <motion.span
+                  layoutId="project-filter"
+                  className="absolute inset-0 -z-10 rounded-full bg-primary"
+                  transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                />
+              )}
+              {labels[f]} <span className="ml-1 opacity-60">{count}</span>
             </button>
-          ))}
-        </div>
-      )}
+          );
+        })}
+      </div>
 
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((p) => (
-          <li key={p.key} className="group flex flex-col border bg-card transition-colors duration-300 hover:border-foreground/40">
-            <a
-              href={p.projectUrl ?? p.sourceCodeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative block aspect-[16/10] overflow-hidden border-b bg-muted"
+      <motion.ul layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout">
+          {visible.map((p) => (
+            <motion.li
+              key={p.id}
+              layout
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
             >
-              <Image
-                src={p.image}
-                alt={p.title}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-            </a>
-            <div className="flex flex-1 flex-col p-6">
-              <p className="label">{p.stack.join(" · ")}</p>
-              <h3 className="mt-3 text-xl font-semibold tracking-tight">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-              <div className="mt-auto flex gap-6 pt-6">
-                {p.projectUrl && (
-                  <a href={p.projectUrl} target="_blank" rel="noopener noreferrer" className="label whitespace-nowrap text-foreground hover:text-primary">
-                    <span className="link-draw">{labels.live}</span> ↗
-                  </a>
-                )}
-                {p.sourceCodeUrl && (
-                  <a href={p.sourceCodeUrl} target="_blank" rel="noopener noreferrer" className="label whitespace-nowrap text-foreground hover:text-primary">
-                    <span className="link-draw">{labels.code}</span> ↗
-                  </a>
-                )}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+              <Spotlight className="group h-full rounded-3xl border border-border bg-card">
+                <div className="flex h-full flex-col overflow-hidden rounded-3xl">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                    <Image
+                      src={p.image}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-xl font-bold tracking-tight">{p.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+                    <ul className="mt-4 flex flex-wrap gap-1.5">
+                      {p.technologies.map((tech) => (
+                        <li key={tech} className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex gap-2 pt-6">
+                      {p.projectUrl && (
+                        <a
+                          href={p.projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+                        >
+                          {labels.view} <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+                      {p.sourceCodeUrl && (
+                        <a
+                          href={p.sourceCodeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold transition-colors hover:bg-accent"
+                        >
+                          <GithubIcon className="h-4 w-4" /> {labels.source}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </Spotlight>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
+    </LayoutGroup>
   );
 }

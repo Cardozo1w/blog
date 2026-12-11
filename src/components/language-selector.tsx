@@ -2,40 +2,69 @@
 
 import { useTransition } from "react";
 import { useLocale } from "next-intl";
+import { motion } from "framer-motion";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/utils/cn";
 
-const short: Record<string, string> = { en: "EN", "es-mx": "ES" };
+const labels: Record<string, { short: string; name: string }> = {
+  en: { short: "EN", name: "English" },
+  "es-mx": { short: "ES", name: "Español" },
+};
 
 /**
- * EN / ES text switch. next-intl's router keeps the current page
- * (`/en/foo` -> `/es-mx/foo`) instead of string-replacing the URL.
+ * Segmented EN | ES switch. Uses next-intl's locale-aware router, so the
+ * current page is kept (`/en/foo` -> `/es-mx/foo`) instead of string-replacing
+ * the URL by hand.
  */
 export function LanguageSelector({ className }: { className?: string }) {
   const locale = useLocale();
-  const pathname = usePathname(); // without the locale prefix
+  const pathname = usePathname(); // pathname WITHOUT the locale prefix
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
+  const change = (next: string) => {
+    if (next === locale) return;
+    startTransition(() => {
+      router.replace(pathname, { locale: next });
+    });
+  };
+
   return (
-    <div role="group" aria-label="Language" className={cn("flex items-center gap-1.5 font-mono text-[11px]", isPending && "opacity-50", className)}>
-      {routing.locales.map((code, i) => (
-        <span key={code} className="flex items-center gap-1.5">
-          {i > 0 && <span className="text-muted-foreground">/</span>}
+    <div
+      role="group"
+      aria-label="Language"
+      className={cn(
+        "relative flex items-center rounded-full border border-border bg-background/60 p-0.5 text-xs font-semibold",
+        isPending && "opacity-60",
+        className
+      )}
+    >
+      {routing.locales.map((code) => {
+        const active = code === locale;
+        return (
           <button
+            key={code}
             type="button"
-            aria-pressed={code === locale}
-            onClick={() => code !== locale && startTransition(() => router.replace(pathname, { locale: code }))}
+            onClick={() => change(code)}
+            aria-pressed={active}
+            title={labels[code]?.name}
             className={cn(
-              "tracking-[0.14em] transition-colors",
-              code === locale ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+              "relative z-10 rounded-full px-2.5 py-1 transition-colors",
+              active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
             )}
           >
-            {short[code] ?? code}
+            {active && (
+              <motion.span
+                layoutId="lang-pill"
+                className="absolute inset-0 -z-10 rounded-full bg-primary"
+                transition={{ type: "spring", stiffness: 500, damping: 35 }}
+              />
+            )}
+            {labels[code]?.short ?? code}
           </button>
-        </span>
-      ))}
+        );
+      })}
     </div>
   );
 }
