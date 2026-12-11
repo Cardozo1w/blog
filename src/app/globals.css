@@ -4,50 +4,48 @@
 
 @layer base {
   :root {
-    --background: 210 40% 99%;
-    --foreground: 215 45% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 215 45% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 45% 12%;
-    --primary: 203 94% 38%;
+    --background: 45 14% 95%; /* paper */
+    --foreground: 0 0% 6%; /* ink */
+    --card: 45 14% 95%;
+    --card-foreground: 0 0% 6%;
+    --popover: 45 14% 97%;
+    --popover-foreground: 0 0% 6%;
+    --primary: 228 100% 56%; /* electric blue — the only accent */
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 95%;
-    --secondary-foreground: 215 45% 14%;
-    --muted: 210 35% 95%;
-    --muted-foreground: 215 16% 42%;
-    --accent: 205 90% 95%;
-    --accent-foreground: 203 94% 30%;
-    --destructive: 0 84% 60%;
+    --secondary: 45 10% 90%;
+    --secondary-foreground: 0 0% 6%;
+    --muted: 45 10% 90%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 45 10% 90%;
+    --accent-foreground: 0 0% 6%;
+    --destructive: 0 84% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 30% 89%;
-    --input: 214 30% 89%;
-    --ring: 203 94% 45%;
-    --radius: 1rem;
-    --highlight: 84 81% 55%;
+    --border: 0 0% 6% / 0.12;
+    --input: 0 0% 6% / 0.12;
+    --ring: 228 100% 56%;
+    --radius: 0px;
   }
 
   .dark {
-    --background: 222 47% 5%;
-    --foreground: 210 40% 94%;
-    --card: 222 40% 8%;
-    --card-foreground: 210 40% 94%;
-    --popover: 222 40% 8%;
-    --popover-foreground: 210 40% 94%;
-    --primary: 203 95% 58%;
-    --primary-foreground: 222 47% 6%;
-    --secondary: 220 30% 12%;
-    --secondary-foreground: 210 40% 94%;
-    --muted: 220 30% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 205 60% 14%;
-    --accent-foreground: 203 95% 75%;
+    --background: 240 4% 5%;
+    --foreground: 40 10% 92%;
+    --card: 240 4% 5%;
+    --card-foreground: 40 10% 92%;
+    --popover: 240 4% 8%;
+    --popover-foreground: 40 10% 92%;
+    --primary: 226 100% 68%;
+    --primary-foreground: 240 4% 5%;
+    --secondary: 240 4% 10%;
+    --secondary-foreground: 40 10% 92%;
+    --muted: 240 4% 10%;
+    --muted-foreground: 40 4% 60%;
+    --accent: 240 4% 10%;
+    --accent-foreground: 40 10% 92%;
     --destructive: 0 62% 45%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 25% 16%;
-    --input: 220 25% 16%;
-    --ring: 203 95% 58%;
-    --highlight: 84 81% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 10% 92% / 0.12;
+    --input: 40 10% 92% / 0.12;
+    --ring: 226 100% 68%;
   }
 
   * {
@@ -56,125 +54,58 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background font-sans text-foreground;
     font-feature-settings: "ss01", "cv11";
   }
 
   ::selection {
-    background: hsl(var(--highlight) / 0.45);
-    color: hsl(var(--foreground));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  /* Small monospace label, e.g. "(01) Escritos" */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground;
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      100deg,
-      hsl(var(--primary)) 0%,
-      #22d3ee 35%,
-      hsl(var(--highlight)) 60%,
-      hsl(var(--primary)) 100%
-    );
-    background-size: 200% auto;
+  /* Underline that draws itself on hover */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-
-  /* Subtle dotted grid used behind sections */
-  .bg-grid {
-    background-image: radial-gradient(
-      hsl(var(--foreground) / 0.09) 1px,
-      transparent 1px
-    );
-    background-size: 22px 22px;
-  }
-
-  .mask-fade-y {
-    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-  }
-
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  }
-
-  /* Film grain overlay — adds texture to flat gradients */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .link-draw:hover,
+  .group:hover .link-draw {
+    background-size: 100% 1px;
   }
 }
 
-/* Mouse-follow spotlight for cards (vars set by <Spotlight />) */
-.spotlight {
-  --x: 50%;
-  --y: 50%;
-  position: relative;
-  isolation: isolate;
-}
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    420px circle at var(--x) var(--y),
-    hsl(var(--primary) / 0.7),
-    transparent 40%
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-  z-index: 1;
-}
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    500px circle at var(--x) var(--y),
-    hsl(var(--primary) / 0.08),
-    transparent 40%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-  z-index: -1;
-}
-.spotlight:hover::before,
-.spotlight:hover::after {
-  opacity: 1;
-}
-
-/* Article typography tweaks on top of @tailwindcss/typography */
+/* Article typography on top of @tailwindcss/typography */
 .article {
   @apply prose prose-lg max-w-none dark:prose-invert;
-  @apply prose-headings:font-display prose-headings:tracking-tight;
-  @apply prose-h2:mt-14 prose-h2:text-3xl;
-  @apply prose-a:text-primary prose-a:no-underline hover:prose-a:underline;
-  @apply prose-code:rounded-md prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal;
+  @apply prose-headings:font-sans prose-headings:font-semibold prose-headings:tracking-tight;
+  @apply prose-h2:mt-14 prose-h2:text-2xl;
+  @apply prose-p:leading-[1.8] prose-p:text-foreground/80;
+  @apply prose-a:text-primary prose-a:underline-offset-4;
+  @apply prose-strong:text-foreground;
+  @apply prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal;
   @apply prose-code:before:content-none prose-code:after:content-none;
-  @apply prose-blockquote:border-l-primary prose-blockquote:not-italic;
-  @apply prose-img:rounded-2xl;
+  @apply prose-blockquote:border-l-primary prose-blockquote:font-serif prose-blockquote:text-2xl prose-blockquote:font-normal prose-blockquote:not-italic;
+  @apply prose-li:marker:text-primary;
 }
 .article pre {
-  @apply rounded-2xl border border-border bg-[#0b1220] text-slate-100;
+  @apply rounded-none border border-border bg-foreground text-background;
+}
+.dark .article pre {
+  @apply bg-muted text-foreground;
 }
 .article pre code {
   @apply bg-transparent p-0;

@@ -1,92 +1,78 @@
 {
   "Meta": {
-    "title": "Oscar Cardoso | Fullstack Developer",
-    "description": "Blog and portfolio of Oscar Cardoso, fullstack developer. Drupal, PHP, React, Next.js and what I learn along the way."
+    "title": "Oscar Cardoso — Fullstack Developer",
+    "description": "Fullstack developer. I build complete web products with Drupal, PHP, React and Next.js, and write about development, teams and communication."
   },
-  "Navigation": {
-    "home": "Home",
-    "posts": "Blog",
+  "Nav": {
+    "writing": "Writing",
+    "work": "Work",
     "about": "About",
-    "portfolio": "Portfolio",
     "contact": "Contact",
-    "language": "Language"
+    "menu": "Menu",
+    "close": "Close"
   },
-  "HomePage": {
-    "badge": "Fullstack Developer",
-    "heroLine1": "I build the web",
-    "heroLine2": "end to end with",
-    "heroSummary": "From backend to interface: I design, build and wire up every piece with Drupal, PHP, React and Next.js. Here I write about what I learn along the way.",
-    "ctaBlog": "Read the blog",
-    "ctaProjects": "See projects",
-    "role": "Fullstack Developer",
-    "stack": "Tech I work with"
+  "Home": {
+    "eyebrow": "Fullstack developer — blog & portfolio",
+    "lede": "I build <em>complete web products</em>, from Drupal and PHP on the backend to React interfaces. I care as much about the code as about how the team works.",
+    "nowLabel": "Now",
+    "nowText": "Fullstack development",
+    "stackLabel": "Stack",
+    "stackText": "Drupal · PHP · React · Next.js",
+    "writingLabel": "Writing about",
+    "writingText": "Web development, teams and communication",
+    "hint": "Move your cursor · Click"
   },
-  "Blog": {
-    "eyebrow": "blog",
-    "title": "Notes from the code",
-    "description": "Real experiences, lessons and reflections on web development, tech and life as a developer.",
-    "count": "posts",
-    "minRead": "min read",
-    "read": "Read",
-    "latest": "Latest",
-    "empty": "Posts coming soon ✍️"
-  },
-  "Services": {
-    "eyebrow": "what i do",
-    "title": "Solid backend, polished frontend and everything in between.",
-    "drupal": {
-      "title": "Backend & CMS",
-      "description": "Sites and platforms with Drupal and PHP: custom modules, Twig themes, content migrations, APIs and content architecture designed for the people who edit it."
-    },
-    "headless": {
-      "title": "Headless & APIs",
-      "description": "Drupal as a decoupled backend, serving content through JSON:API or GraphQL."
-    },
-    "frontend": {
-      "title": "Modern frontend",
-      "description": "Fast, accessible interfaces with React, Next.js and Tailwind."
-    },
-    "devops": {
-      "title": "Workflow",
-      "description": "DDEV/Docker, Git and automated deploys so nothing breaks in production."
-    },
-    "cms": {
-      "title": "UI / UX",
-      "description": "Clear, responsive, detailed interfaces, from Figma design to component."
-    }
+  "Sections": {
+    "writing": "Writing",
+    "writingIntro": "Notes on web development, tech and teamwork, based on real cases.",
+    "work": "Work",
+    "allWork": "See all work",
+    "minRead": "min",
+    "empty": "Writing coming soon.",
+    "live": "Live",
+    "code": "Code"
   },
   "About": {
-    "eyebrow": "about me",
-    "title": "Hi, I'm Oscar 👋",
-    "sticker": "Code & coffee ☕",
-    "p1": "I'm a fullstack developer. I started on the frontend and gradually moved into the backend; today I work end to end, with Drupal and PHP on the server and React or Next.js on the interface. I like understanding how everything works, from the database to the last pixel.",
-    "p2": "On this blog I share experiences, lessons and reflections based on real cases. It's made for developers, tech enthusiasts and anyone who enjoys understanding how the digital world works from the inside.",
-    "fact1": {
-      "title": "Backend",
-      "text": "Drupal, PHP, APIs and databases."
+    "label": "About",
+    "statement": "I'm a fullstack developer. I like understanding systems <em>end to end</em> and keeping the team's work flowing.",
+    "p1": "I started on the frontend and gradually moved into the backend. Today I work with Drupal and PHP on the server and React or Next.js on the interface, and I enjoy understanding how everything works, from the database to the last pixel.",
+    "p2": "Day to day I usually carry responsibilities that go beyond code: communicating, sorting out priorities and keeping everyone on the same page. On this blog I share what I learn along the way.",
+    "stack": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "tools": "Tools",
+      "team": "Team"
     },
-    "fact2": {
-      "title": "Modern JS",
-      "text": "React, Next.js and TypeScript on the frontend."
-    },
-    "fact3": {
-      "title": "EN / ES",
-      "text": "I write and work in English and Spanish."
-    }
+    "team1": "Clear communication",
+    "team2": "Code review",
+    "team3": "Documentation",
+    "team4": "Organization & priorities"
+  },
+  "Contact": {
+    "label": "Contact",
+    "title": "Got a project or an idea? <em>Let's talk.</em>"
+  },
+  "Footer": {
+    "built": "Next.js · Sanity · Canvas",
+    "top": "Back to top"
+  },
+  "Post": {
+    "back": "Writing",
+    "published": "Published",
+    "reading": "Reading",
+    "author": "Author",
+    "keepReading": "Keep reading"
   },
   "Portfolio": {
-    "eyebrow": "portfolio",
-    "heroTitle": "Things I've built",
-    "heroAbout": "A selection of projects: sites, decoupled frontends, apps and experiments.",
-    "projectsTitle": "Projects",
-    "skillsTitle": "Technical skills",
+    "title": "Work",
+    "intro": "A selection of projects: Drupal sites, decoupled frontends, apps and experiments.",
     "all": "All"
   },
   "Projects": {
     "iosCalculatorTitle": "iOS Calculator",
     "iosCalculatorDescription": "iOS-inspired calculator built with React Native.",
     "blogCardosoTitle": "This blog",
-    "blogCardosoDescription": "Personal blog and portfolio built with Next.js, Sanity and lots of animation.",
+    "blogCardosoDescription": "This site: Next.js, Sanity and an electric field in canvas.",
     "raffleSystemTitle": "Raffle System",
     "raffleSystemDescription": "App to manage available numbers in a raffle, with an admin dashboard protected by authentication.",
     "labfemTitle": "Labfem",
@@ -99,25 +85,5 @@
     "blogCafeDescription": "Site built with HTML and CSS.",
     "bienesRaicesTitle": "Real Estate",
     "bienesRaicesDescription": "Site built with HTML and CSS."
-  },
-  "Card": {
-    "viewProject": "Live site",
-    "viewSource": "Code"
-  },
-  "Contact": {
-    "eyebrow": "contact",
-    "title": "Got a project in mind?",
-    "description": "Or just want to talk code. Send me an email or find me on LinkedIn.",
-    "button": "Send email"
-  },
-  "Footer": {
-    "description": "Fullstack Developer. Building the web, one piece at a time.",
-    "copyright": "All rights reserved."
-  },
-  "Post": {
-    "published": "Published",
-    "backToPosts": "Back to the blog",
-    "authorBio": "Fullstack developer. I write about what I learn building the web.",
-    "keepReading": "Keep reading"
   }
 }

@@ -1,92 +1,78 @@
 {
   "Meta": {
-    "title": "Oscar Cardoso | Fullstack Developer",
-    "description": "Blog y portafolio de Oscar Cardoso, desarrollador fullstack. Drupal, PHP, React, Next.js y lo que voy aprendiendo en el camino."
+    "title": "Oscar Cardoso — Fullstack Developer",
+    "description": "Desarrollador fullstack. Construyo productos web completos con Drupal, PHP, React y Next.js, y escribo sobre desarrollo, equipos y comunicación."
   },
-  "Navigation": {
-    "home": "Inicio",
-    "posts": "Blog",
+  "Nav": {
+    "writing": "Escritos",
+    "work": "Trabajo",
     "about": "Sobre mí",
-    "portfolio": "Portafolio",
     "contact": "Contacto",
-    "language": "Idioma"
+    "menu": "Menú",
+    "close": "Cerrar"
   },
-  "HomePage": {
-    "badge": "Fullstack Developer",
-    "heroLine1": "Construyo la web",
-    "heroLine2": "de punta a punta con",
-    "heroSummary": "Del backend a la interfaz: diseño, desarrollo y conecto todas las piezas con Drupal, PHP, React y Next.js. Aquí escribo sobre lo que aprendo en el camino.",
-    "ctaBlog": "Leer el blog",
-    "ctaProjects": "Ver proyectos",
-    "role": "Fullstack Developer",
-    "stack": "Tecnologías con las que trabajo"
+  "Home": {
+    "eyebrow": "Fullstack developer — blog & portafolio",
+    "lede": "Construyo <em>productos web completos</em>, del backend en Drupal y PHP a interfaces en React. Me importa tanto el código como la forma en que el equipo trabaja.",
+    "nowLabel": "Ahora",
+    "nowText": "Desarrollo fullstack",
+    "stackLabel": "Stack",
+    "stackText": "Drupal · PHP · React · Next.js",
+    "writingLabel": "Escribo sobre",
+    "writingText": "Desarrollo web, equipos y comunicación",
+    "hint": "Mueve el cursor · Haz clic"
   },
-  "Blog": {
-    "eyebrow": "blog",
-    "title": "Notas desde el código",
-    "description": "Experiencias reales, aprendizajes y reflexiones sobre desarrollo web, tecnología y la vida como developer.",
-    "count": "posts",
-    "minRead": "min de lectura",
-    "read": "Leer",
-    "latest": "Lo más nuevo",
-    "empty": "Pronto habrá posts por aquí ✍️"
-  },
-  "Services": {
-    "eyebrow": "lo que hago",
-    "title": "Backend sólido, frontend cuidado y todo lo que hay en medio.",
-    "drupal": {
-      "title": "Backend & CMS",
-      "description": "Sitios y plataformas con Drupal y PHP: módulos a la medida, temas en Twig, migraciones de contenido, APIs y arquitectura de contenido pensada para quienes lo editan."
-    },
-    "headless": {
-      "title": "Headless & APIs",
-      "description": "Drupal como backend desacoplado, exponiendo contenido vía JSON:API o GraphQL."
-    },
-    "frontend": {
-      "title": "Frontend moderno",
-      "description": "Interfaces rápidas y accesibles con React, Next.js y Tailwind."
-    },
-    "devops": {
-      "title": "Flujo de trabajo",
-      "description": "DDEV/Docker, Git y despliegues automatizados para que nada se rompa en producción."
-    },
-    "cms": {
-      "title": "UI / UX",
-      "description": "Interfaces claras, responsivas y con detalle, del diseño en Figma al componente."
-    }
+  "Sections": {
+    "writing": "Escritos",
+    "writingIntro": "Notas sobre desarrollo web, tecnología y trabajo en equipo, basadas en casos reales.",
+    "work": "Trabajo",
+    "allWork": "Ver todo el trabajo",
+    "minRead": "min",
+    "empty": "Pronto habrá escritos aquí.",
+    "live": "Sitio",
+    "code": "Código"
   },
   "About": {
-    "eyebrow": "sobre mí",
-    "title": "Hola, soy Oscar 👋",
-    "sticker": "Code & café ☕",
-    "p1": "Soy desarrollador fullstack. Empecé por el frontend y poco a poco me fui metiendo al backend; hoy trabajo de punta a punta, con Drupal y PHP del lado del servidor y React o Next.js en la interfaz. Me gusta entender cómo funciona todo, desde la base de datos hasta el último pixel.",
-    "p2": "En este blog comparto experiencias, aprendizajes y reflexiones basadas en casos reales. Está hecho para developers, entusiastas tech y para quienes disfrutan entender cómo funciona el mundo digital desde dentro.",
-    "fact1": {
-      "title": "Backend",
-      "text": "Drupal, PHP, APIs y bases de datos."
+    "label": "Sobre mí",
+    "statement": "Soy desarrollador fullstack. Me gusta entender los sistemas <em>de punta a punta</em> y hacer que el trabajo del equipo fluya.",
+    "p1": "Empecé por el frontend y poco a poco me fui metiendo al backend. Hoy trabajo con Drupal y PHP del lado del servidor y con React o Next.js en la interfaz, y disfruto entender cómo funciona todo, desde la base de datos hasta el último pixel.",
+    "p2": "En el día a día suelo llevar responsabilidades que van más allá del código: comunicar, ordenar prioridades y mantener a todos en la misma página. En este blog comparto lo que aprendo en el camino.",
+    "stack": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "tools": "Herramientas",
+      "team": "Equipo"
     },
-    "fact2": {
-      "title": "JS moderno",
-      "text": "React, Next.js y TypeScript en el frontend."
-    },
-    "fact3": {
-      "title": "ES / EN",
-      "text": "Escribo y trabajo en español e inglés."
-    }
+    "team1": "Comunicación clara",
+    "team2": "Code review",
+    "team3": "Documentación",
+    "team4": "Organización y prioridades"
+  },
+  "Contact": {
+    "label": "Contacto",
+    "title": "¿Tienes un proyecto o una idea? <em>Hablemos.</em>"
+  },
+  "Footer": {
+    "built": "Next.js · Sanity · Canvas",
+    "top": "Volver arriba"
+  },
+  "Post": {
+    "back": "Escritos",
+    "published": "Publicado",
+    "reading": "Lectura",
+    "author": "Autor",
+    "keepReading": "Sigue leyendo"
   },
   "Portfolio": {
-    "eyebrow": "portafolio",
-    "heroTitle": "Cosas que he construido",
-    "heroAbout": "Una selección de proyectos: sitios, frontends desacoplados, apps y experimentos.",
-    "projectsTitle": "Proyectos",
-    "skillsTitle": "Habilidades técnicas",
+    "title": "Trabajo",
+    "intro": "Una selección de proyectos: sitios con Drupal, frontends desacoplados, apps y experimentos.",
     "all": "Todos"
   },
   "Projects": {
     "iosCalculatorTitle": "Calculadora iOS",
     "iosCalculatorDescription": "Calculadora inspirada en iOS, desarrollada con React Native.",
     "blogCardosoTitle": "Este blog",
-    "blogCardosoDescription": "Blog personal y portafolio hecho con Next.js, Sanity y muchas animaciones.",
+    "blogCardosoDescription": "Este sitio: Next.js, Sanity y un campo eléctrico en canvas.",
     "raffleSystemTitle": "Sistema de rifas",
     "raffleSystemDescription": "Aplicación para manejar números disponibles en una rifa, con dashboard administrable protegido por autenticación.",
     "labfemTitle": "Labfem",
@@ -99,25 +85,5 @@
     "blogCafeDescription": "Sitio construido con HTML y CSS.",
     "bienesRaicesTitle": "Bienes Raíces",
     "bienesRaicesDescription": "Sitio construido con HTML y CSS."
-  },
-  "Card": {
-    "viewProject": "Ver sitio",
-    "viewSource": "Código"
-  },
-  "Contact": {
-    "eyebrow": "contacto",
-    "title": "¿Tienes un proyecto en mente?",
-    "description": "O solo quieres platicar de código. Escríbeme por correo o búscame en LinkedIn.",
-    "button": "Enviar email"
-  },
-  "Footer": {
-    "description": "Fullstack Developer. Construyendo la web, una pieza a la vez.",
-    "copyright": "Todos los derechos reservados."
-  },
-  "Post": {
-    "published": "Publicado",
-    "backToPosts": "Regresar al blog",
-    "authorBio": "Desarrollador fullstack. Escribo sobre lo que aprendo construyendo la web.",
-    "keepReading": "Sigue leyendo"
   }
 }

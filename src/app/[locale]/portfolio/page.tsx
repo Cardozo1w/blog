@@ -1,134 +1,53 @@
 import { useTranslations } from "next-intl";
-import { ProjectGrid, type Project } from "@/components/project-grid";
+import { projects } from "@/lib/projects";
+import { WorkList } from "@/components/work-list";
 import { Reveal } from "@/components/motion";
-import { ServicesBento } from "@/components/services-bento";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 
-function useProjects(): Project[] {
-  const t = useTranslations("Projects");
-  return [
-    {
-      id: 3,
-      title: t("labfemTitle"),
-      description: t("labfemDescription"),
-      image: "/projects/labfem.webp",
-      projectUrl: "https://labfem.vercel.app/",
-      sourceCodeUrl: "https://github.com/Cardozo1w/labfem",
-      technologies: ["Drupal", "Gatsby", "GraphQL", "Tailwind CSS", "Vercel"],
-      category: "drupal",
-    },
-    {
-      id: 4,
-      title: t("myDreamPlaceTitle"),
-      description: t("myDreamPlaceDescription"),
-      image: "/projects/my-dream-place.webp",
-      projectUrl: "https://com-gatsby-drupal.vercel.app/",
-      sourceCodeUrl: "https://github.com/Cardoso1205/com.gatsby.drupal",
-      technologies: ["Drupal", "Gatsby", "GraphQL", "Tailwind CSS", "CI/CD"],
-      category: "drupal",
-    },
-    {
-      id: 0,
-      title: t("iosCalculatorTitle"),
-      description: t("iosCalculatorDescription"),
-      image: "/projects/ios-calculator.webp",
-      sourceCodeUrl: "https://github.com/Cardozo1w/calculator-react-native",
-      technologies: ["React Native", "TypeScript", "Android", "iOS"],
-      category: "app",
-    },
-    {
-      id: 1,
-      title: t("blogCardosoTitle"),
-      description: t("blogCardosoDescription"),
-      image: "/projects/blog-cardoso.webp",
-      projectUrl: "https://www.oscar-cardoso.com/",
-      sourceCodeUrl: "https://github.com/Cardozo1w/blog",
-      technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "Sanity", "Vercel"],
-      category: "web",
-    },
-    {
-      id: 2,
-      title: t("raffleSystemTitle"),
-      description: t("raffleSystemDescription"),
-      image: "/projects/raffle-system.webp",
-      projectUrl: "https://v0-raffle-ticket-interface.vercel.app/",
-      sourceCodeUrl: "https://github.com/Cardozo1w/raffle-system",
-      technologies: ["Next.js", "Shadcn", "Supabase", "Tailwind CSS", "Vercel"],
-      category: "app",
-    },
-    {
-      id: 5,
-      title: t("hotelGatsbySiteTitle"),
-      description: t("hotelGatsbySiteDescription"),
-      image: "/projects/hotel-gatsby-site.webp",
-      projectUrl: "https://hotel-gatsby-site.netlify.app/",
-      sourceCodeUrl: "https://github.com/Cardozo1w/hotel-gatsby",
-      technologies: ["Gatsby", "Styled Components", "DatoCMS", "GraphQL"],
-      category: "web",
-    },
-    {
-      id: 6,
-      title: t("blogCafeTitle"),
-      description: t("blogCafeDescription"),
-      image: "/projects/blog-cafe.webp",
-      projectUrl: "https://cardoso2.netlify.app/",
-      technologies: ["HTML", "CSS"],
-      category: "web",
-    },
-    {
-      id: 7,
-      title: t("bienesRaicesTitle"),
-      description: t("bienesRaicesDescription"),
-      image: "/projects/bienes-raices.webp",
-      projectUrl: "https://cardoso1.netlify.app/",
-      technologies: ["HTML", "CSS"],
-      category: "web",
-    },
-  ];
-}
-
 export default function PortfolioPage() {
   const t = useTranslations("Portfolio");
-  const card = useTranslations("Card");
-  const projects = useProjects();
+  const s = useTranslations("Sections");
+  const tp = useTranslations("Projects");
+
+  const items = projects.map((p) => ({
+    ...p,
+    title: tp(`${p.key}Title`),
+    description: tp(`${p.key}Description`),
+  }));
 
   return (
-    <div className="min-h-screen">
-      <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pt-40">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="bg-grid mask-fade-y absolute inset-0" />
-          <div className="animate-aurora absolute -left-20 -top-32 h-96 w-96 rounded-full bg-drop-500/25 blur-[110px]" />
-          <div className="animate-aurora-slow absolute right-0 top-10 h-80 w-80 rounded-full bg-cyan-400/20 blur-[110px]" />
-        </div>
-        <div className="container">
+    <main>
+      <section className="border-b">
+        <div className="container pb-16 pt-36 md:pt-44">
           <Reveal>
-            <p className="mb-3 font-mono text-sm text-primary">{"// "}{t("eyebrow")}</p>
-            <h1 className="max-w-4xl font-display text-5xl font-extrabold tracking-tight text-balance sm:text-7xl">
-              {t("heroTitle")}
+            <p className="label">
+              <span className="text-primary">(02)</span> {s("work")}
+            </p>
+            <h1 className="mt-8 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
+              {t("title")}
+              <span className="text-primary">.</span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-muted-foreground sm:text-xl">{t("heroAbout")}</p>
+            <p className="mt-8 max-w-2xl text-xl text-muted-foreground">{t("intro")}</p>
           </Reveal>
         </div>
       </section>
 
-      <section id="projects" className="container pb-12">
-        <ProjectGrid
-          projects={projects}
-          labels={{
-            all: t("all"),
-            drupal: "Drupal",
-            web: "Web",
-            app: "Apps",
-            view: card("viewProject"),
-            source: card("viewSource"),
-          }}
-        />
+      <section className="border-b">
+        <div className="container py-16 md:py-24">
+          <WorkList
+            items={items}
+            labels={{
+              live: s("live"),
+              code: s("code"),
+              filters: { all: t("all"), drupal: "Drupal", web: "Web", app: "Apps" },
+            }}
+          />
+        </div>
       </section>
 
-      <ServicesBento />
       <ContactSection />
       <Footer />
-    </div>
+    </main>
   );
 }

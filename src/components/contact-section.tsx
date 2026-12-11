@@ -1,7 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Mail } from "lucide-react";
-import { Reveal } from "./motion";
-import { GithubIcon, LinkedinIcon } from "./social-icons";
+import { Section } from "./section";
 
 const EMAIL = "oscar1w2e@gmail.com";
 
@@ -9,52 +7,29 @@ const ContactSection = () => {
   const t = useTranslations("Contact");
 
   return (
-    <section id="contact" className="container py-24 sm:py-32">
-      <Reveal>
-        <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-drop-600 via-drop-800 to-drop-950 px-6 py-16 text-center text-white sm:px-16 sm:py-24">
-          <div aria-hidden className="absolute inset-0 -z-10">
-            <div className="animate-aurora absolute -left-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/30 blur-[90px]" />
-            <div className="animate-aurora-slow absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-lime-400/25 blur-[100px]" />
-            <div className="bg-grid absolute inset-0 opacity-20" />
-          </div>
+    <Section id="contact" index="04" label={t("label")} className="border-b-0">
+      <p className="max-w-2xl text-3xl font-medium leading-[1.2] tracking-tight sm:text-[2.6rem]">
+        {t.rich("title", {
+          em: (chunks) => <em className="font-serif font-normal text-primary">{chunks}</em>,
+        })}
+      </p>
 
-          <p className="mb-4 font-mono text-sm text-drop-200">{"// "}{t("eyebrow")}</p>
-          <h2 className="mx-auto max-w-3xl font-display text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
-            {t("title")}
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-drop-100">{t("description")}</p>
+      <a
+        href={`mailto:${EMAIL}`}
+        className="group mt-12 inline-block break-all text-[clamp(1.9rem,6.2vw,5.5rem)] font-semibold leading-none tracking-[-0.04em] transition-colors hover:text-primary"
+      >
+        <span className="link-draw pb-1">{EMAIL}</span>
+      </a>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-drop-900 shadow-xl transition-colors hover:bg-drop-50"
-            >
-              <Mail className="h-4 w-4" />
-              {t("button")}
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/oscar2so/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur transition-colors hover:bg-white/20"
-            >
-              <LinkedinIcon className="h-5 w-5" />
-              <span className="sr-only">LinkedIn</span>
-            </a>
-            <a
-              href="https://github.com/Cardozo1w"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grid h-12 w-12 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur transition-colors hover:bg-white/20"
-            >
-              <GithubIcon className="h-5 w-5" />
-              <span className="sr-only">GitHub</span>
-            </a>
-          </div>
-        </div>
-      </Reveal>
-    </section>
+      <div className="mt-12 flex flex-wrap gap-8">
+        <a href="https://www.linkedin.com/in/oscar2so/" target="_blank" rel="noopener noreferrer" className="label text-foreground hover:text-primary">
+          <span className="link-draw">LinkedIn</span> ↗
+        </a>
+        <a href="https://github.com/Cardozo1w" target="_blank" rel="noopener noreferrer" className="label text-foreground hover:text-primary">
+          <span className="link-draw">GitHub</span> ↗
+        </a>
+      </div>
+    </Section>
   );
 };
 

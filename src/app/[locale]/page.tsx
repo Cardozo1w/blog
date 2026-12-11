@@ -1,71 +1,60 @@
 import { getTranslations } from "next-intl/server";
 import { getPosts } from "@/sanity/client";
+import { projects } from "@/lib/projects";
+import { Link } from "@/i18n/navigation";
 import { Hero } from "@/components/hero";
-import { TechMarquee } from "@/components/tech-marquee";
-import { PostCard } from "@/components/post-card";
-import { ServicesBento } from "@/components/services-bento";
+import { Section } from "@/components/section";
+import { PostList } from "@/components/post-list";
+import { WorkList } from "@/components/work-list";
 import { AboutSection } from "@/components/about-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [posts, t, th] = await Promise.all([
+  const [posts, t, tp] = await Promise.all([
     getPosts(locale),
-    getTranslations("Blog"),
-    getTranslations("HomePage"),
+    getTranslations("Sections"),
+    getTranslations("Projects"),
   ]);
-  const [featured, ...rest] = posts;
-  const labels = { minRead: t("minRead"), read: t("read"), featured: t("latest") };
+
+  const featured = projects
+    .filter((p) => p.featured)
+    .map((p) => ({ ...p, title: tp(`${p.key}Title`), description: tp(`${p.key}Description`) }));
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <main>
       <Hero />
-      <TechMarquee title={th("stack")} />
 
-      <section id="posts" className="container py-24 sm:py-32">
-        <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="mb-3 font-mono text-sm text-primary">{"// "}{t("eyebrow")}</p>
-            <h2 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-              {t("title")}
-            </h2>
-            <p className="mt-4 text-lg text-muted-foreground">{t("description")}</p>
-          </div>
-          {posts.length > 0 && (
-            <span className="rounded-full border border-border px-4 py-1.5 font-mono text-sm text-muted-foreground">
-              {posts.length} {t("count")}
-            </span>
-          )}
-        </Reveal>
-
-        {featured ? (
-          <>
-            <Reveal>
-              <PostCard post={featured} locale={locale} featured labels={labels} />
-            </Reveal>
-            {rest.length > 0 && (
-              <Stagger as="ul" className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {rest.map((post) => (
-                  <StaggerItem as="li" key={post.slug.current}>
-                    <PostCard post={post} locale={locale} labels={labels} />
-                  </StaggerItem>
-                ))}
-              </Stagger>
-            )}
-          </>
+      <Section
+        id="writing"
+        index="01"
+        label={t("writing")}
+        aside={<p className="max-w-[16rem] text-sm text-muted-foreground">{t("writingIntro")}</p>}
+      >
+        {posts.length ? (
+          <PostList posts={posts} locale={locale} minRead={t("minRead")} />
         ) : (
-          <div className="rounded-3xl border border-dashed border-border p-16 text-center text-muted-foreground">
-            {t("empty")}
-          </div>
+          <p className="text-muted-foreground">{t("empty")}</p>
         )}
-      </section>
+      </Section>
 
-      <ServicesBento />
+      <Section
+        id="work"
+        index="02"
+        label={t("work")}
+        aside={
+          <Link href="/portfolio" className="label text-foreground hover:text-primary">
+            <span className="link-draw">{t("allWork")}</span> →
+          </Link>
+        }
+      >
+        <WorkList items={featured} labels={{ live: t("live"), code: t("code") }} />
+      </Section>
+
       <AboutSection />
       <ContactSection />
       <Footer />
-    </div>
+    </main>
   );
 }
