@@ -3,10 +3,11 @@ import { getPosts } from "@/sanity/client";
 import { projects } from "@/lib/projects";
 import { Link } from "@/i18n/navigation";
 import { Hero } from "@/components/hero";
-import { Section } from "@/components/section";
-import { PostList } from "@/components/post-list";
-import { WorkList } from "@/components/work-list";
+import { SectionHeader } from "@/components/section-header";
+import { PostCard } from "@/components/post-card";
+import { ProjectGrid } from "@/components/project-grid";
 import { AboutSection } from "@/components/about-section";
+import { Reveal } from "@/components/motion";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 
@@ -20,37 +21,47 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
 
   const featured = projects
     .filter((p) => p.featured)
+    .slice(0, 3)
     .map((p) => ({ ...p, title: tp(`${p.key}Title`), description: tp(`${p.key}Description`) }));
 
   return (
     <main>
-      <Hero latest={posts[0] && { title: posts[0].title, href: `/${posts[0].slug.current}` }} />
+      <Hero />
 
-      <Section
-        id="blog"
-        index="01"
-        label={t("writing")}
-        aside={<p className="max-w-[16rem] text-sm text-muted-foreground">{t("writingIntro")}</p>}
-      >
+      <section id="blog" className="container py-20 md:py-28">
+        <SectionHeader index="01" label={t("writing")} title={t("writingTitle")} />
         {posts.length ? (
-          <PostList posts={posts} locale={locale} minRead={t("minRead")} />
+          <Reveal>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => (
+                <li key={post.slug.current}>
+                  <PostCard post={post} locale={locale} labels={{ minRead: t("minRead"), read: t("read") }} />
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         ) : (
           <p className="text-muted-foreground">{t("empty")}</p>
         )}
-      </Section>
+      </section>
 
-      <Section
-        id="projects"
-        index="02"
-        label={t("work")}
-        aside={
-          <Link href="/portfolio" className="label text-foreground hover:text-primary">
-            <span className="link-draw">{t("allWork")}</span> →
-          </Link>
-        }
-      >
-        <WorkList items={featured} labels={{ live: t("live"), code: t("code") }} />
-      </Section>
+      <section id="projects" className="border-t">
+        <div className="container py-20 md:py-28">
+          <SectionHeader
+            index="02"
+            label={t("work")}
+            title={t("workTitle")}
+            action={
+              <Link href="/portfolio" className="label text-foreground hover:text-primary">
+                <span className="link-draw">{t("allWork")}</span> →
+              </Link>
+            }
+          />
+          <Reveal>
+            <ProjectGrid items={featured} labels={{ live: t("live"), code: t("code") }} />
+          </Reveal>
+        </div>
+      </section>
 
       <AboutSection />
       <ContactSection />

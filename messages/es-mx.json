@@ -16,7 +16,7 @@
     "lede": "Desarrollador fullstack. Aquí <em>escribo sobre desarrollo web</em> y comparto los proyectos que construyo.",
     "ctaBlog": "Leer el blog",
     "ctaProjects": "Ver proyectos",
-    "latest": "Último post"
+    "hint": "Haz clic en el astronauta"
   },
   "Sections": {
     "writing": "Blog",
@@ -26,7 +26,10 @@
     "minRead": "min",
     "empty": "Pronto habrá escritos aquí.",
     "live": "Sitio",
-    "code": "Código"
+    "code": "Código",
+    "writingTitle": "Últimos posts",
+    "workTitle": "Proyectos destacados",
+    "read": "Leer"
   },
   "About": {
     "label": "Sobre mí",
@@ -42,14 +45,15 @@
     "team1": "Comunicación clara",
     "team2": "Code review",
     "team3": "Documentación",
-    "team4": "Organización y prioridades"
+    "team4": "Organización y prioridades",
+    "title": "Hola, soy Oscar"
   },
   "Contact": {
     "label": "Contacto",
     "title": "¿Tienes un proyecto o una idea? <em>Hablemos.</em>"
   },
   "Footer": {
-    "built": "Next.js · Sanity · Canvas",
+    "built": "Next.js · Sanity · Three.js",
     "top": "Volver arriba"
   },
   "Post": {
@@ -68,7 +72,7 @@
     "iosCalculatorTitle": "Calculadora iOS",
     "iosCalculatorDescription": "Calculadora inspirada en iOS, desarrollada con React Native.",
     "blogCardosoTitle": "Este blog",
-    "blogCardosoDescription": "Este sitio: Next.js, Sanity y un campo eléctrico en canvas.",
+    "blogCardosoDescription": "Este sitio: Next.js, Sanity y un astronauta en Three.js.",
     "raffleSystemTitle": "Sistema de rifas",
     "raffleSystemDescription": "Aplicación para manejar números disponibles en una rifa, con dashboard administrable protegido por autenticación.",
     "labfemTitle": "Labfem",

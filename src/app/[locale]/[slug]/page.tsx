@@ -5,7 +5,7 @@ import { Link, redirect } from "@/i18n/navigation";
 import Footer from "@/components/footer";
 import { PostBody } from "@/components/portable-text";
 import { ReadingProgress } from "@/components/reading-progress";
-import { PostList } from "@/components/post-list";
+import { PostCard } from "@/components/post-card";
 import { Reveal } from "@/components/motion";
 
 type Params = { locale: string; slug: string };
@@ -95,7 +95,13 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               <span className="text-primary">(→)</span> {t("keepReading")}
             </p>
             <div className="md:col-span-9">
-              <PostList posts={more} locale={locale} minRead={s("minRead")} showExcerpt={false} />
+              <ul className="grid gap-6 sm:grid-cols-2">
+                {more.slice(0, 2).map((p) => (
+                  <li key={p.slug.current}>
+                    <PostCard post={p} locale={locale} labels={{ minRead: s("minRead"), read: s("read") }} />
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

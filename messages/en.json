@@ -16,7 +16,7 @@
     "lede": "Fullstack developer. Here I <em>write about web development</em> and share the projects I build.",
     "ctaBlog": "Read the blog",
     "ctaProjects": "See projects",
-    "latest": "Latest post"
+    "hint": "Click the astronaut"
   },
   "Sections": {
     "writing": "Blog",
@@ -26,7 +26,10 @@
     "minRead": "min",
     "empty": "Writing coming soon.",
     "live": "Live",
-    "code": "Code"
+    "code": "Code",
+    "writingTitle": "Latest posts",
+    "workTitle": "Featured projects",
+    "read": "Read"
   },
   "About": {
     "label": "About",
@@ -42,14 +45,15 @@
     "team1": "Clear communication",
     "team2": "Code review",
     "team3": "Documentation",
-    "team4": "Organization & priorities"
+    "team4": "Organization & priorities",
+    "title": "Hi, I'm Oscar"
   },
   "Contact": {
     "label": "Contact",
     "title": "Got a project or an idea? <em>Let's talk.</em>"
   },
   "Footer": {
-    "built": "Next.js · Sanity · Canvas",
+    "built": "Next.js · Sanity · Three.js",
     "top": "Back to top"
   },
   "Post": {
@@ -68,7 +72,7 @@
     "iosCalculatorTitle": "iOS Calculator",
     "iosCalculatorDescription": "iOS-inspired calculator built with React Native.",
     "blogCardosoTitle": "This blog",
-    "blogCardosoDescription": "This site: Next.js, Sanity and an electric field in canvas.",
+    "blogCardosoDescription": "This site: Next.js, Sanity and a Three.js astronaut.",
     "raffleSystemTitle": "Raffle System",
     "raffleSystemDescription": "App to manage available numbers in a raffle, with an admin dashboard protected by authentication.",
     "labfemTitle": "Labfem",

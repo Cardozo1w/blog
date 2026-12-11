@@ -41,7 +41,8 @@ export function SiteHeader() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-          scrolled || open ? "border-border bg-background/85 backdrop-blur-md" : "border-transparent"
+          scrolled || open ? "border-border bg-background/85 backdrop-blur-md" : "border-transparent",
+          !scrolled && !open && pathname === "/" && "dark text-foreground"
         )}
       >
         <div className="container flex h-14 items-center justify-between">

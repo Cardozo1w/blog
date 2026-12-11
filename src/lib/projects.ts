@@ -51,7 +51,7 @@ export const projects: ProjectData[] = [
     image: "/projects/blog-cardoso.webp",
     projectUrl: "https://www.oscar-cardoso.com/",
     sourceCodeUrl: "https://github.com/Cardozo1w/blog",
-    stack: ["Next.js", "Sanity", "Canvas"],
+    stack: ["Next.js", "Sanity", "Three.js"],
     category: "web",
   },
   {
