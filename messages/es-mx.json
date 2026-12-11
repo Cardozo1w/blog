@@ -1,59 +1,123 @@
 {
+  "Meta": {
+    "title": "Oscar Cardoso | Drupal & Fullstack Developer",
+    "description": "Blog y portafolio de Oscar Cardoso, Drupal & Fullstack Developer en Ciudad de México. Módulos a la medida, Drupal headless, Next.js y lo que voy aprendiendo en el camino."
+  },
   "Navigation": {
     "home": "Inicio",
-    "posts": "Posts",
+    "posts": "Blog",
     "about": "Sobre mí",
     "portfolio": "Portafolio",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "language": "Idioma"
   },
   "HomePage": {
-    "heroTitle": "Blog | Oscar Cardoso",
-    "heroAbout": "Soy desarrollador web y en este espacio comparto experiencias, aprendizajes y reflexiones sobre desarrollo y tecnología.",
-    "heroSummary": "Desarrollador web apasionado por crear experiencias digitales. Comparto reflexiones sobre desarrollo y tecnología basadas en casos reales.",
-    "aboutTitle": "Sobre mí",
-    "aboutDescription": "Soy desarrollador web y en este espacio comparto experiencias, aprendizajes y reflexiones sobre desarrollo y tecnología. Cada publicación está basada en casos reales, ideas bien pensadas y herramientas que realmente uso en el día a día.",
-    "aboutDescription2": "Este blog está hecho para desarrolladores, entusiastas tech y para quienes disfrutan entender cómo funciona el mundo digital desde dentro."
+    "badge": "Drupal & Fullstack Developer",
+    "location": "Ciudad de México",
+    "heroLine1": "Construyo la web",
+    "heroLine2": "de punta a punta con",
+    "heroSummary": "Del módulo custom en Drupal a la interfaz en React: diseño, desarrollo y conecto todas las piezas. Aquí escribo sobre lo que aprendo en el camino.",
+    "ctaBlog": "Leer el blog",
+    "ctaProjects": "Ver proyectos",
+    "role": "Drupal · Fullstack"
+  },
+  "Blog": {
+    "eyebrow": "blog",
+    "title": "Notas desde el código",
+    "description": "Experiencias reales, aprendizajes y reflexiones sobre Drupal, desarrollo web y la vida como developer.",
+    "count": "posts",
+    "minRead": "min de lectura",
+    "read": "Leer",
+    "latest": "Lo más nuevo",
+    "empty": "Pronto habrá posts por aquí ✍️"
+  },
+  "Services": {
+    "eyebrow": "lo que hago",
+    "title": "Backend sólido, frontend cuidado y todo lo que hay en medio.",
+    "drupal": {
+      "title": "Drupal de verdad",
+      "description": "Sitios y plataformas en Drupal 10/11: módulos a la medida, temas en Twig, migraciones de contenido, configuración versionada y arquitectura de contenido pensada para los editores."
+    },
+    "headless": {
+      "title": "Headless & APIs",
+      "description": "Drupal como backend desacoplado, exponiendo contenido vía JSON:API o GraphQL."
+    },
+    "frontend": {
+      "title": "Frontend moderno",
+      "description": "Interfaces rápidas y accesibles con React, Next.js y Tailwind."
+    },
+    "devops": {
+      "title": "Flujo de trabajo",
+      "description": "DDEV/Docker, Git y despliegues automatizados para que nada se rompa en producción."
+    },
+    "cms": {
+      "title": "CMS a la medida",
+      "description": "Elijo el CMS que mejor le queda al proyecto, no al revés."
+    }
+  },
+  "About": {
+    "eyebrow": "sobre mí",
+    "title": "Hola, soy Oscar 👋",
+    "sticker": "Drupal ❤️",
+    "p1": "Soy desarrollador fullstack con foco en Drupal, basado en Ciudad de México. Empecé por el frontend y poco a poco me fui metiendo al backend hasta que Drupal se volvió mi casa: me gusta entender cómo funciona todo, desde la base de datos hasta el último pixel.",
+    "p2": "En este blog comparto experiencias, aprendizajes y reflexiones basadas en casos reales. Está hecho para developers, entusiastas tech y para quienes disfrutan entender cómo funciona el mundo digital desde dentro.",
+    "fact1": {
+      "title": "Drupal + PHP",
+      "text": "Módulos, temas, migraciones y configuración."
+    },
+    "fact2": {
+      "title": "JS moderno",
+      "text": "React, Next.js y TypeScript en el frontend."
+    },
+    "fact3": {
+      "title": "ES / EN",
+      "text": "Escribo y trabajo en español e inglés."
+    }
   },
   "Portfolio": {
-    "heroTitle": "Portafolio",
-    "heroAbout": "Una selección de mis proyectos más recientes y las tecnologías con las que trabajo.",
+    "eyebrow": "portafolio",
+    "heroTitle": "Cosas que he construido",
+    "heroAbout": "Una selección de proyectos: sitios con Drupal, frontends desacoplados, apps y experimentos.",
     "projectsTitle": "Proyectos",
-    "skillsTitle": "Habilidades Técnicas",
+    "skillsTitle": "Habilidades técnicas",
     "all": "Todos"
   },
   "Projects": {
     "iosCalculatorTitle": "Calculadora iOS",
     "iosCalculatorDescription": "Calculadora inspirada en iOS, desarrollada con React Native.",
-    "blogCardosoTitle": "Blog | Oscar Cardoso",
-    "blogCardosoDescription": "Blog personal y portafolio hecho con Nextjs y Sanity.",
+    "blogCardosoTitle": "Este blog",
+    "blogCardosoDescription": "Blog personal y portafolio hecho con Next.js, Sanity y muchas animaciones.",
     "raffleSystemTitle": "Sistema de rifas",
     "raffleSystemDescription": "Aplicación para manejar números disponibles en una rifa, con dashboard administrable protegido por autenticación.",
     "labfemTitle": "Labfem",
-    "labfemDescription": "Labfem surge para celebrar y visibilizar las voces, talentos y logros de mujeres que inspiran con su labor y compromiso.",
+    "labfemDescription": "Labfem surge para celebrar y visibilizar las voces, talentos y logros de mujeres que inspiran con su labor y compromiso. Drupal como backend, Gatsby como frontend.",
     "myDreamPlaceTitle": "My Dream Place",
-    "myDreamPlaceDescription": "Sitio web para una empresa ficticia de viajes, hecho para demostrar el potencial de usar un frontend desacoplado con backend administrable.",
+    "myDreamPlaceDescription": "Sitio para una empresa ficticia de viajes, hecho para demostrar el potencial de un frontend desacoplado con Drupal como backend administrable.",
     "hotelGatsbySiteTitle": "Hotel Gatsby Site",
-    "hotelGatsbySiteDescription": "Sitio construido con Gatsby, Graphql y DatoCMS.",
+    "hotelGatsbySiteDescription": "Sitio construido con Gatsby, GraphQL y DatoCMS.",
     "blogCafeTitle": "Blog Café",
     "blogCafeDescription": "Sitio construido con HTML y CSS.",
     "bienesRaicesTitle": "Bienes Raíces",
     "bienesRaicesDescription": "Sitio construido con HTML y CSS."
   },
   "Card": {
-    "viewProject": "Ver proyecto",
-    "viewSource": "Ver código fuente"
+    "viewProject": "Ver sitio",
+    "viewSource": "Código"
   },
   "Contact": {
-    "title": "Contacto",
-    "description": "Puedes contactarme en cualquiera de mis redes sociales o enviando un email directamente :)",
+    "eyebrow": "contacto",
+    "title": "¿Tienes un proyecto en Drupal en mente?",
+    "description": "O solo quieres platicar de código. Escríbeme por correo o búscame en LinkedIn.",
     "button": "Enviar email"
   },
   "Footer": {
-    "description": "Desarrollador web & Creador de contenido",
+    "description": "Drupal & Fullstack Developer. Construyendo la web desde Ciudad de México.",
     "copyright": "Todos los derechos reservados."
   },
   "Post": {
     "published": "Publicado",
-    "backToPosts": "Regresar a los posts"
+    "backToPosts": "Regresar al blog",
+    "authorBio": "Drupal & Fullstack Developer en CDMX. Escribo sobre lo que aprendo construyendo la web.",
+    "keepReading": "Sigue leyendo"
   }
 }

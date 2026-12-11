@@ -1,53 +1,38 @@
-"use client"
+"use client";
 
-import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
-import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
-  const { theme, resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  useEffect(() => setMounted(true), []);
 
-  const currentTheme = theme === "system" ? resolvedTheme : theme
-
-  const toggleTheme = () => {
-    setTheme(currentTheme === "dark" ? "light" : "dark")
-  }
-
-  if (!mounted) {
-    return (
-      <div className="flex items-center">
-        <Sun className="h-4 w-4 text-zinc-500 mr-2" />
-        <div className="w-12 h-6 bg-zinc-200 rounded-full flex items-center p-1">
-          <div className="w-4 h-4 rounded-full bg-white"></div>
-        </div>
-        <Moon className="h-4 w-4 text-zinc-500 ml-2" />
-      </div>
-    )
-  }
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="flex items-center">
-      <Sun className="h-4 w-4 text-zinc-500 mr-2" />
-      <button
-        onClick={toggleTheme}
-        className={`relative w-12 h-6 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ${
-          currentTheme === "dark" ? "bg-indigo-600" : "bg-zinc-200"
-        }`}
-        aria-label={currentTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      >
-        <span className="sr-only">{currentTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}</span>
-        <div
-          className={`absolute left-1 top-1 w-4 h-4 rounded-full bg-white transition-transform duration-300 transform ${
-            currentTheme === "dark" ? "translate-x-6" : "translate-x-0"
-          }`}
-        />
-      </button>
-      <Moon className="h-4 w-4 text-zinc-500 ml-2" />
-    </div>
-  )
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={isDark ? "Light mode" : "Dark mode"}
+      className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-border bg-background/60 text-foreground transition-colors hover:bg-accent"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {mounted && (
+          <motion.span
+            key={isDark ? "moon" : "sun"}
+            initial={{ y: 18, rotate: -90, opacity: 0 }}
+            animate={{ y: 0, rotate: 0, opacity: 1 }}
+            exit={{ y: -18, rotate: 90, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </button>
+  );
 }

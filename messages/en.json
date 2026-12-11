@@ -1,59 +1,123 @@
 {
+  "Meta": {
+    "title": "Oscar Cardoso | Drupal & Fullstack Developer",
+    "description": "Blog and portfolio of Oscar Cardoso, Drupal & Fullstack Developer based in Mexico City. Custom modules, headless Drupal, Next.js and what I learn along the way."
+  },
   "Navigation": {
     "home": "Home",
-    "posts": "Posts",
-    "about": "About Me",
+    "posts": "Blog",
+    "about": "About",
     "portfolio": "Portfolio",
-    "contact": "Contact"
+    "contact": "Contact",
+    "language": "Language"
   },
   "HomePage": {
-    "heroTitle": "Blog | Oscar Cardoso",
-    "heroAbout": "I’m a web developer and in this space I share experiences, learnings, and reflections on development and technology.",
-    "heroSummary": "Web developer passionate about creating digital experiences. I share reflections on development and technology based on real cases.",
-    "aboutTitle": "About Me",
-    "aboutDescription": "I’m a web developer and in this space I share experiences, learnings, and reflections on development and technology. Each post is based on real cases, well-thought-out ideas, and tools I actually use day to day.",
-    "aboutDescription2": "This blog is made for developers, tech enthusiasts, and anyone who enjoys understanding how the digital world works from the inside."
+    "badge": "Drupal & Fullstack Developer",
+    "location": "Mexico City",
+    "heroLine1": "I build the web",
+    "heroLine2": "end to end with",
+    "heroSummary": "From custom Drupal modules to React interfaces: I design, build and wire up every piece. Here I write about what I learn along the way.",
+    "ctaBlog": "Read the blog",
+    "ctaProjects": "See projects",
+    "role": "Drupal · Fullstack"
+  },
+  "Blog": {
+    "eyebrow": "blog",
+    "title": "Notes from the code",
+    "description": "Real experiences, lessons and reflections on Drupal, web development and life as a developer.",
+    "count": "posts",
+    "minRead": "min read",
+    "read": "Read",
+    "latest": "Latest",
+    "empty": "Posts coming soon ✍️"
+  },
+  "Services": {
+    "eyebrow": "what i do",
+    "title": "Solid backend, polished frontend and everything in between.",
+    "drupal": {
+      "title": "Real-world Drupal",
+      "description": "Sites and platforms on Drupal 10/11: custom modules, Twig themes, content migrations, version-controlled config and content architecture designed for editors."
+    },
+    "headless": {
+      "title": "Headless & APIs",
+      "description": "Drupal as a decoupled backend, serving content through JSON:API or GraphQL."
+    },
+    "frontend": {
+      "title": "Modern frontend",
+      "description": "Fast, accessible interfaces with React, Next.js and Tailwind."
+    },
+    "devops": {
+      "title": "Workflow",
+      "description": "DDEV/Docker, Git and automated deploys so nothing breaks in production."
+    },
+    "cms": {
+      "title": "The right CMS",
+      "description": "I pick the CMS that fits the project, not the other way around."
+    }
+  },
+  "About": {
+    "eyebrow": "about me",
+    "title": "Hi, I'm Oscar 👋",
+    "sticker": "Drupal ❤️",
+    "p1": "I'm a fullstack developer focused on Drupal, based in Mexico City. I started on the frontend and gradually moved into the backend until Drupal became home: I like understanding how everything works, from the database to the last pixel.",
+    "p2": "On this blog I share experiences, lessons and reflections based on real cases. It's made for developers, tech enthusiasts and anyone who enjoys understanding how the digital world works from the inside.",
+    "fact1": {
+      "title": "Drupal + PHP",
+      "text": "Modules, themes, migrations and config."
+    },
+    "fact2": {
+      "title": "Modern JS",
+      "text": "React, Next.js and TypeScript on the frontend."
+    },
+    "fact3": {
+      "title": "EN / ES",
+      "text": "I write and work in English and Spanish."
+    }
   },
   "Portfolio": {
-    "heroTitle": "Portfolio",
-    "heroAbout": "A selection of my most recent projects and the technologies I work with.",
+    "eyebrow": "portfolio",
+    "heroTitle": "Things I've built",
+    "heroAbout": "A selection of projects: Drupal sites, decoupled frontends, apps and experiments.",
     "projectsTitle": "Projects",
-    "skillsTitle": "Technical Skills",
+    "skillsTitle": "Technical skills",
     "all": "All"
   },
   "Projects": {
     "iosCalculatorTitle": "iOS Calculator",
     "iosCalculatorDescription": "iOS-inspired calculator built with React Native.",
-    "blogCardosoTitle": "Blog | Oscar Cardoso",
-    "blogCardosoDescription": "Personal blog and portfolio built with Next.js and Sanity.",
+    "blogCardosoTitle": "This blog",
+    "blogCardosoDescription": "Personal blog and portfolio built with Next.js, Sanity and lots of animation.",
     "raffleSystemTitle": "Raffle System",
     "raffleSystemDescription": "App to manage available numbers in a raffle, with an admin dashboard protected by authentication.",
     "labfemTitle": "Labfem",
-    "labfemDescription": "Labfem was created to celebrate and highlight the voices, talents, and achievements of women who inspire through their work and commitment.",
+    "labfemDescription": "Labfem celebrates and highlights the voices, talents and achievements of women who inspire through their work. Drupal on the backend, Gatsby on the frontend.",
     "myDreamPlaceTitle": "My Dream Place",
-    "myDreamPlaceDescription": "My Dream Place is a website for a fictional travel company. The goal of this project was to demonstrate the potential of using a decoupled site from the backend, allowing users to easily and effectively modify content.",
+    "myDreamPlaceDescription": "Website for a fictional travel company, built to show the potential of a decoupled frontend with Drupal as an editor-friendly backend.",
     "hotelGatsbySiteTitle": "Hotel Gatsby Site",
-    "hotelGatsbySiteDescription": "Site built with Gatsby, GraphQL, and DatoCMS.",
+    "hotelGatsbySiteDescription": "Site built with Gatsby, GraphQL and DatoCMS.",
     "blogCafeTitle": "Blog Cafe",
     "blogCafeDescription": "Site built with HTML and CSS.",
     "bienesRaicesTitle": "Real Estate",
     "bienesRaicesDescription": "Site built with HTML and CSS."
   },
   "Card": {
-    "viewProject": "View project",
-    "viewSource": "View source code"
+    "viewProject": "Live site",
+    "viewSource": "Code"
   },
   "Contact": {
-    "title": "Contact",
-    "description": "You can reach me on any of my social networks or by sending an email directly :)",
+    "eyebrow": "contact",
+    "title": "Got a Drupal project in mind?",
+    "description": "Or just want to talk code. Send me an email or find me on LinkedIn.",
     "button": "Send email"
   },
   "Footer": {
-    "description": "Web Developer & Content Creator",
+    "description": "Drupal & Fullstack Developer. Building the web from Mexico City.",
     "copyright": "All rights reserved."
   },
   "Post": {
     "published": "Published",
-    "backToPosts": "Back to posts"
+    "backToPosts": "Back to the blog",
+    "authorBio": "Drupal & Fullstack Developer in Mexico City. I write about what I learn building the web.",
+    "keepReading": "Keep reading"
   }
 }
