@@ -8,19 +8,63 @@ import { AboutSection } from "@/components/about-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { JsonLd } from "@/components/json-ld";
+import { AUTHOR_NAME, HREFLANG, SITE_URL, personJsonLd } from "@/lib/seo";
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [posts, t, th] = await Promise.all([
+  const [posts, t, th, tm] = await Promise.all([
     getPosts(locale),
     getTranslations("Blog"),
     getTranslations("HomePage"),
+    getTranslations("Meta"),
   ]);
+  const home = `${SITE_URL}/${locale}`;
+  const jsonLd = {
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: home,
+        name: AUTHOR_NAME,
+        description: tm("description"),
+        inLanguage: HREFLANG[locale],
+        author: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${home}#profile`,
+        url: home,
+        name: tm("title"),
+        inLanguage: HREFLANG[locale],
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/#person` },
+      },
+      personJsonLd(locale, tm("description")),
+      {
+        "@type": "Blog",
+        "@id": `${home}#blog`,
+        url: `${home}#posts`,
+        name: t("title"),
+        description: t("description"),
+        inLanguage: HREFLANG[locale],
+        author: { "@id": `${SITE_URL}/#person` },
+        blogPost: posts.map((p) => ({
+          "@type": "BlogPosting",
+          headline: p.title,
+          url: `${SITE_URL}/${p.slug.current}`,
+          datePublished: p.publishedAt,
+          author: { "@id": `${SITE_URL}/#person` },
+        })),
+      },
+    ],
+  };
   const [featured, ...rest] = posts;
   const labels = { minRead: t("minRead"), read: t("read"), featured: t("latest") };
 
   return (
     <div className="flex min-h-screen flex-col">
+      <JsonLd data={jsonLd} />
       <Hero />
       <TechMarquee title={th("stack")} />
 

@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
-import { getPost, getPosts, readingTime, excerpt } from "@/sanity/client";
+import { getPost, getPostLocales, getPosts, readingTime, excerpt } from "@/sanity/client";
+import { routing } from "@/i18n/routing";
+import { JsonLd } from "@/components/json-ld";
+import { AUTHOR_NAME, HREFLANG, OG_LOCALE, SITE_URL, alternatesFor } from "@/lib/seo";
 import { Link, redirect } from "@/i18n/navigation";
 import Footer from "@/components/footer";
 import { PostBody } from "@/components/portable-text";
@@ -18,14 +21,23 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const post = await getPost(`${locale}/${slug}`).catch(() => null);
   if (!post) return {};
   const description = excerpt(post.text, 160);
+  const available = await getPostLocales(slug, routing.locales);
+  const url = `${SITE_URL}/${locale}/${slug}`;
   return {
-    title: `${post.title} | Oscar Cardoso`,
+    title: post.title,
     description,
+    authors: [{ name: AUTHOR_NAME, url: `${SITE_URL}/${locale}` }],
+    alternates: alternatesFor(locale, `/${slug}`, available.length ? available : [locale]),
     openGraph: {
       title: post.title,
       description,
+      url,
+      siteName: AUTHOR_NAME,
+      locale: OG_LOCALE[locale],
       type: "article",
       publishedTime: post.publishedAt,
+      modifiedTime: post._updatedAt,
+      authors: [`${SITE_URL}/${locale}`],
     },
     twitter: { card: "summary_large_image", title: post.title, description },
   };
@@ -48,10 +60,49 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
     dateStyle: "long",
   }).format(new Date(post.publishedAt));
 
+  const url = `${SITE_URL}/${locale}/${slug}`;
+  const words = post.text ? String(post.text).trim().split(/\s+/).length : undefined;
+  const jsonLd = {
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        mainEntityOfPage: url,
+        url,
+        headline: post.title,
+        description: excerpt(post.text, 160),
+        image: `${url}/opengraph-image`,
+        datePublished: post.publishedAt,
+        dateModified: post._updatedAt ?? post.publishedAt,
+        inLanguage: HREFLANG[locale],
+        wordCount: words,
+        timeRequired: `PT${readingTime(post.text)}M`,
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: AUTHOR_NAME,
+          url: `${SITE_URL}/${locale}`,
+          jobTitle: "Fullstack Developer",
+        },
+        publisher: { "@id": `${SITE_URL}/#person` },
+        isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/${locale}#blog` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: AUTHOR_NAME, item: `${SITE_URL}/${locale}` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/${locale}#posts` },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+
   const more = (await getPosts(locale)).filter((p) => p.slug.current !== post.slug.current).slice(0, 2);
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={jsonLd} />
       <ReadingProgress />
 
       <header className="relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
@@ -84,7 +135,9 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 height={36}
                 className="h-9 w-9 rounded-full object-cover"
               />
-              <span className="font-semibold text-foreground">Oscar Cardoso</span>
+              <Link href="/#about" rel="author" className="font-semibold text-foreground hover:text-primary">
+                Oscar Cardoso
+              </Link>
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="h-4 w-4" />

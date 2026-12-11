@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Reveal } from "./motion";
+import { GithubIcon, LinkedinIcon } from "./social-icons";
+import { SOCIAL } from "@/lib/seo";
 
 export function AboutSection() {
   const t = useTranslations("About");
@@ -10,18 +12,44 @@ export function AboutSection() {
     <section id="about" className="relative overflow-hidden bg-muted/40 py-24 sm:py-32">
       <div className="bg-grid mask-fade-y absolute inset-0 -z-10 opacity-60" aria-hidden />
       <div className="container grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal className="relative mx-auto w-full max-w-sm">
-          {/* rotating gradient ring */}
-          <div className="absolute -inset-3 animate-[spin_14s_linear_infinite] rounded-[2.5rem] bg-[conic-gradient(from_0deg,theme(colors.drop.500),theme(colors.cyan.400),theme(colors.lime.400),theme(colors.drop.500))] opacity-70 blur-xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border-4 border-background shadow-2xl">
-            <Image
-              src="/avatar.webp"
-              alt="Oscar Cardoso"
-              width={520}
-              height={620}
-              className="aspect-[5/6] w-full object-cover"
-            />
-          </div>
+        <Reveal className="mx-auto w-full max-w-sm">
+          <figure>
+            <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-xl">
+              <Image
+                src="/avatar.webp"
+                alt="Oscar Cardoso, Fullstack Developer"
+                width={520}
+                height={620}
+                className="aspect-[5/6] w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-4 flex items-center justify-between gap-3 px-1">
+              <span>
+                <span className="block font-display text-lg font-bold">Oscar Cardoso</span>
+                <span className="block text-sm text-muted-foreground">Fullstack Developer</span>
+              </span>
+              <span className="flex items-center gap-1">
+                <a
+                  href={SOCIAL.github}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                >
+                  <GithubIcon className="h-5 w-5" />
+                  <span className="sr-only">GitHub</span>
+                </a>
+                <a
+                  href={SOCIAL.linkedin}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                >
+                  <LinkedinIcon className="h-5 w-5" />
+                  <span className="sr-only">LinkedIn</span>
+                </a>
+              </span>
+            </figcaption>
+          </figure>
         </Reveal>
 
         <div>

@@ -20,8 +20,8 @@ function RotatingWord() {
   }, []);
   return (
     <span className="relative inline-grid overflow-hidden align-bottom">
-      {/* invisible longest word reserves the width */}
-      <span className="invisible col-start-1 row-start-1">Next.js</span>
+      {/* invisible longest word reserves the width (CSS content, so it isn't read as page text) */}
+      <span aria-hidden data-w="Next.js" className="invisible col-start-1 row-start-1 before:content-[attr(data-w)]" />
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={words[i]}

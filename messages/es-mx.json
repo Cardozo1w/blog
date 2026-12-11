@@ -12,7 +12,7 @@
     "language": "Idioma"
   },
   "HomePage": {
-    "badge": "Fullstack Developer",
+    "badge": "Oscar Cardoso · Fullstack Developer",
     "heroLine1": "Construyo la web",
     "heroLine2": "de punta a punta con",
     "heroSummary": "Del backend a la interfaz: diseño, desarrollo y conecto todas las piezas con Drupal, PHP, React y Next.js. Aquí escribo sobre lo que aprendo en el camino.",
@@ -74,6 +74,7 @@
     }
   },
   "Portfolio": {
+    "metaTitle": "Proyectos y portafolio",
     "eyebrow": "portafolio",
     "heroTitle": "Cosas que he construido",
     "heroAbout": "Una selección de proyectos: sitios, frontends desacoplados, apps y experimentos.",

@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import AnalyticsTracker from "../analytics-tracker";
 import { routing } from "@/i18n/routing";
+import { AUTHOR_NAME, OG_LOCALE, SITE_URL, SOCIAL, alternatesFor } from "@/lib/seo";
 import "../globals.css";
 
 const geistSans = localFont({
@@ -27,8 +28,6 @@ const display = Bricolage_Grotesque({
   display: "swap",
 });
 
-const SITE_URL = "https://www.oscar-cardoso.com";
-
 export async function generateMetadata({
   params,
 }: {
@@ -40,8 +39,9 @@ export async function generateMetadata({
   const description = t("description");
 
   return {
-    title,
+    title: { default: title, template: `%s | ${AUTHOR_NAME}` },
     description,
+    applicationName: AUTHOR_NAME,
     keywords: [
       "Oscar Cardoso",
       "Fullstack Developer",
@@ -55,15 +55,19 @@ export async function generateMetadata({
     authors: [{ name: "Oscar Cardoso", url: SITE_URL }],
     creator: "Oscar Cardoso",
     metadataBase: new URL(SITE_URL),
-    alternates: {
-      languages: { en: "/en", "es-MX": "/es-mx" },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     },
+    alternates: alternatesFor(locale, ""),
     openGraph: {
       title,
       description,
       url: `${SITE_URL}/${locale}`,
       siteName: "Oscar Cardoso",
-      locale: locale === "es-mx" ? "es_MX" : "en_US",
+      locale: OG_LOCALE[locale],
+      alternateLocale: Object.values(OG_LOCALE).filter((l) => l !== OG_LOCALE[locale]),
       type: "website",
       images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Oscar Cardoso" }],
     },
@@ -97,6 +101,9 @@ export default async function LocaleLayout({
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <link rel="me" href={SOCIAL.github} />
+        <link rel="me" href={SOCIAL.linkedin} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`}>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-3WJHMT4J4Z" strategy="afterInteractive" />

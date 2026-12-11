@@ -22,6 +22,7 @@ export type PostSummary = {
   slug: { current: string };
   image?: SanityImageSource;
   publishedAt: string;
+  _updatedAt?: string;
   text?: string;
 };
 
@@ -30,6 +31,7 @@ const POSTS_QUERY = `*[_type == "post" && language == $language] | order(publish
   slug,
   image,
   publishedAt,
+  _updatedAt,
   "text": pt::text(body)
 }`;
 
@@ -63,4 +65,18 @@ export function excerpt(text?: string, max = 150) {
   if (!text) return "";
   const clean = text.replace(/\s+/g, " ").trim();
   return clean.length > max ? clean.slice(0, max).replace(/\s\S*$/, "") + "…" : clean;
+}
+
+/** Locales in which a post with this slug (without locale prefix) exists. */
+export async function getPostLocales(slug: string, locales: readonly string[]): Promise<string[]> {
+  try {
+    const found = await client.fetch<string[]>(
+      `*[_type == "post" && slug.current in $slugs].slug.current`,
+      { slugs: locales.map((l) => `${l}/${slug}`) },
+      options
+    );
+    return locales.filter((l) => found.includes(`${l}/${slug}`));
+  } catch {
+    return [];
+  }
 }

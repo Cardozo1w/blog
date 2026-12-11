@@ -1,4 +1,8 @@
-import { useTranslations } from "next-intl";
+import type { Metadata } from "next";
+import { useLocale, useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { JsonLd } from "@/components/json-ld";
+import { HREFLANG, OG_LOCALE, SITE_URL, alternatesFor } from "@/lib/seo";
 import { ProjectGrid, type Project } from "@/components/project-grid";
 import { Reveal } from "@/components/motion";
 import { ServicesBento } from "@/components/services-bento";
@@ -88,13 +92,70 @@ function useProjects(): Project[] {
   ];
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Portfolio" });
+  const title = t("metaTitle");
+  const description = t("heroAbout");
+  return {
+    title,
+    description,
+    alternates: alternatesFor(locale, "/portfolio"),
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}/${locale}/portfolio`,
+      siteName: "Oscar Cardoso",
+      locale: OG_LOCALE[locale],
+      type: "website",
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Oscar Cardoso" }],
+    },
+  };
+}
+
 export default function PortfolioPage() {
   const t = useTranslations("Portfolio");
   const card = useTranslations("Card");
+  const locale = useLocale();
   const projects = useProjects();
+  const url = `${SITE_URL}/${locale}/portfolio`;
+  const jsonLd = {
+    "@type": "CollectionPage",
+    "@id": url,
+    url,
+    name: t("metaTitle"),
+    description: t("heroAbout"),
+    inLanguage: HREFLANG[locale],
+    author: { "@id": `${SITE_URL}/#person` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Oscar Cardoso", item: `${SITE_URL}/${locale}` },
+        { "@type": "ListItem", position: 2, name: t("metaTitle"), item: url },
+      ],
+    },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: p.title,
+          description: p.description,
+          image: `${SITE_URL}${p.image}`,
+          ...(p.projectUrl ? { url: p.projectUrl } : {}),
+          ...(p.sourceCodeUrl ? { codeRepository: p.sourceCodeUrl } : {}),
+          keywords: p.technologies.join(", "),
+          creator: { "@id": `${SITE_URL}/#person` },
+        },
+      })),
+    },
+  };
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={jsonLd} />
       <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pt-40">
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="bg-grid mask-fade-y absolute inset-0" />
