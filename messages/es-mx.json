@@ -4,29 +4,25 @@
     "description": "Desarrollador fullstack. Construyo productos web completos con Drupal, PHP, React y Next.js, y escribo sobre desarrollo, equipos y comunicación."
   },
   "Nav": {
-    "writing": "Escritos",
-    "work": "Trabajo",
+    "writing": "Blog",
+    "work": "Proyectos",
     "about": "Sobre mí",
     "contact": "Contacto",
     "menu": "Menú",
     "close": "Cerrar"
   },
   "Home": {
-    "eyebrow": "Fullstack developer — blog & portafolio",
-    "lede": "Construyo <em>productos web completos</em>, del backend en Drupal y PHP a interfaces en React. Me importa tanto el código como la forma en que el equipo trabaja.",
-    "nowLabel": "Ahora",
-    "nowText": "Desarrollo fullstack",
-    "stackLabel": "Stack",
-    "stackText": "Drupal · PHP · React · Next.js",
-    "writingLabel": "Escribo sobre",
-    "writingText": "Desarrollo web, equipos y comunicación",
-    "hint": "Mueve el cursor · Haz clic"
+    "eyebrow": "Blog y portafolio",
+    "lede": "Desarrollador fullstack. Aquí <em>escribo sobre desarrollo web</em> y comparto los proyectos que construyo.",
+    "ctaBlog": "Leer el blog",
+    "ctaProjects": "Ver proyectos",
+    "latest": "Último post"
   },
   "Sections": {
-    "writing": "Escritos",
-    "writingIntro": "Notas sobre desarrollo web, tecnología y trabajo en equipo, basadas en casos reales.",
-    "work": "Trabajo",
-    "allWork": "Ver todo el trabajo",
+    "writing": "Blog",
+    "writingIntro": "Los últimos posts: desarrollo web, tecnología y trabajo en equipo, basados en casos reales.",
+    "work": "Proyectos",
+    "allWork": "Ver todos los proyectos",
     "minRead": "min",
     "empty": "Pronto habrá escritos aquí.",
     "live": "Sitio",
@@ -57,14 +53,14 @@
     "top": "Volver arriba"
   },
   "Post": {
-    "back": "Escritos",
+    "back": "Blog",
     "published": "Publicado",
     "reading": "Lectura",
     "author": "Autor",
     "keepReading": "Sigue leyendo"
   },
   "Portfolio": {
-    "title": "Trabajo",
+    "title": "Proyectos",
     "intro": "Una selección de proyectos: sitios con Drupal, frontends desacoplados, apps y experimentos.",
     "all": "Todos"
   },

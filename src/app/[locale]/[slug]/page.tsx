@@ -31,7 +31,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
 
   // e.g. after switching language on a post that isn't translated yet
   if (!post) {
-    redirect({ href: "/#writing", locale });
+    redirect({ href: "/#blog", locale });
     return null;
   }
 
@@ -48,7 +48,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         <div className="container grid gap-10 pb-24 pt-32 md:grid-cols-12 md:pt-40">
           <aside className="md:col-span-3">
             <div className="space-y-6 md:sticky md:top-24">
-              <Link href="/#writing" className="label text-foreground hover:text-primary">
+              <Link href="/#blog" className="label text-foreground hover:text-primary">
                 ← <span className="link-draw">{t("back")}</span>
               </Link>
               <dl className="hidden space-y-4 md:block">

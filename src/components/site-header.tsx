@@ -30,8 +30,8 @@ export function SiteHeader() {
   }, [open]);
 
   const items = [
-    { href: "/#writing", label: t("writing"), n: "01" },
-    { href: "/#work", label: t("work"), n: "02" },
+    { href: "/#blog", label: t("writing"), n: "01" },
+    { href: "/portfolio", label: t("work"), n: "02" },
     { href: "/#about", label: t("about"), n: "03" },
     { href: "/#contact", label: t("contact"), n: "04" },
   ];

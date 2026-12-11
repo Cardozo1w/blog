@@ -24,10 +24,10 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main>
-      <Hero />
+      <Hero latest={posts[0] && { title: posts[0].title, href: `/${posts[0].slug.current}` }} />
 
       <Section
-        id="writing"
+        id="blog"
         index="01"
         label={t("writing")}
         aside={<p className="max-w-[16rem] text-sm text-muted-foreground">{t("writingIntro")}</p>}
@@ -40,7 +40,7 @@ export default async function IndexPage({ params }: { params: Promise<{ locale: 
       </Section>
 
       <Section
-        id="work"
+        id="projects"
         index="02"
         label={t("work")}
         aside={

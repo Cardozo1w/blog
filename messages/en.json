@@ -4,29 +4,25 @@
     "description": "Fullstack developer. I build complete web products with Drupal, PHP, React and Next.js, and write about development, teams and communication."
   },
   "Nav": {
-    "writing": "Writing",
-    "work": "Work",
+    "writing": "Blog",
+    "work": "Projects",
     "about": "About",
     "contact": "Contact",
     "menu": "Menu",
     "close": "Close"
   },
   "Home": {
-    "eyebrow": "Fullstack developer — blog & portfolio",
-    "lede": "I build <em>complete web products</em>, from Drupal and PHP on the backend to React interfaces. I care as much about the code as about how the team works.",
-    "nowLabel": "Now",
-    "nowText": "Fullstack development",
-    "stackLabel": "Stack",
-    "stackText": "Drupal · PHP · React · Next.js",
-    "writingLabel": "Writing about",
-    "writingText": "Web development, teams and communication",
-    "hint": "Move your cursor · Click"
+    "eyebrow": "Blog & portfolio",
+    "lede": "Fullstack developer. Here I <em>write about web development</em> and share the projects I build.",
+    "ctaBlog": "Read the blog",
+    "ctaProjects": "See projects",
+    "latest": "Latest post"
   },
   "Sections": {
-    "writing": "Writing",
-    "writingIntro": "Notes on web development, tech and teamwork, based on real cases.",
-    "work": "Work",
-    "allWork": "See all work",
+    "writing": "Blog",
+    "writingIntro": "Latest posts: web development, tech and teamwork, based on real cases.",
+    "work": "Projects",
+    "allWork": "See all projects",
     "minRead": "min",
     "empty": "Writing coming soon.",
     "live": "Live",
@@ -57,14 +53,14 @@
     "top": "Back to top"
   },
   "Post": {
-    "back": "Writing",
+    "back": "Blog",
     "published": "Published",
     "reading": "Reading",
     "author": "Author",
     "keepReading": "Keep reading"
   },
   "Portfolio": {
-    "title": "Work",
+    "title": "Projects",
     "intro": "A selection of projects: Drupal sites, decoupled frontends, apps and experiments.",
     "all": "All"
   },
