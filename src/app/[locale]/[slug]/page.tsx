@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ArrowLeft, CalendarDays, Clock } from "lucide-react";
-import { getPost, getPosts, readingTime, excerpt, urlFor } from "@/sanity/client";
+import { getPost, getPosts, readingTime, excerpt } from "@/sanity/client";
 import { Link, redirect } from "@/i18n/navigation";
 import Footer from "@/components/footer";
 import { PostBody } from "@/components/portable-text";
 import { ReadingProgress } from "@/components/reading-progress";
 import { PostCard } from "@/components/post-card";
 import { Reveal } from "@/components/motion";
+import { PostCover } from "@/components/post-cover";
 
 type Params = { locale: string; slug: string };
 
@@ -17,7 +18,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const post = await getPost(`${locale}/${slug}`).catch(() => null);
   if (!post) return {};
   const description = excerpt(post.text, 160);
-  const image = post.image ? urlFor(post.image).width(1200).height(630).url() : undefined;
   return {
     title: `${post.title} | Oscar Cardoso`,
     description,
@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description,
       type: "article",
       publishedTime: post.publishedAt,
-      images: image ? [{ url: image, width: 1200, height: 630 }] : undefined,
     },
     twitter: { card: "summary_large_image", title: post.title, description },
   };
@@ -45,7 +44,6 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
     return null;
   }
 
-  const imageUrl = post.image ? urlFor(post.image).width(1600).height(900).url() : null;
   const date = new Intl.DateTimeFormat(locale === "es-mx" ? "es-MX" : "en-US", {
     dateStyle: "long",
   }).format(new Date(post.publishedAt));
@@ -68,7 +66,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               href="/#posts"
               className="group mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-sm font-medium text-muted-foreground backdrop-blur transition-colors hover:text-foreground"
             >
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="h-4 w-4" />
               {t("backToPosts")}
             </Link>
           </Reveal>
@@ -100,13 +98,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </div>
       </header>
 
-      {imageUrl && (
-        <Reveal delay={0.15} className="container max-w-5xl">
-          <div className="relative aspect-video overflow-hidden rounded-3xl border border-border shadow-2xl">
-            <Image src={imageUrl} alt={post.title} fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" />
-          </div>
-        </Reveal>
-      )}
+      <Reveal delay={0.15} className="container max-w-5xl">
+        <div className="group relative aspect-[21/9] overflow-hidden rounded-3xl border border-border shadow-2xl">
+          <PostCover seed={post.slug.current} title={post.title} size="lg" className="absolute inset-0" />
+        </div>
+      </Reveal>
 
       <main className="container max-w-3xl py-16">
         <article className="article">{Array.isArray(post.body) && <PostBody value={post.body} />}</article>

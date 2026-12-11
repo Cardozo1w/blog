@@ -7,12 +7,12 @@ type Line = { kind: "cmd" | "out" | "ok"; text: string };
 const script: Line[] = [
   { kind: "cmd", text: "ddev start" },
   { kind: "out", text: "Project can be reached at https://oscar.ddev.site" },
-  { kind: "cmd", text: "drush generate module" },
-  { kind: "out", text: "Module machine name: oc_blog  ✔" },
-  { kind: "cmd", text: "drush en jsonapi oc_blog -y" },
-  { kind: "out", text: "[success] Successfully enabled: jsonapi, oc_blog" },
-  { kind: "cmd", text: "npm run dev --prefix ./frontend" },
-  { kind: "ok", text: "▲ Next.js ready · headless & happy" },
+  { kind: "cmd", text: "drush en jsonapi -y" },
+  { kind: "out", text: "[success] Successfully enabled: jsonapi" },
+  { kind: "cmd", text: "npm run dev" },
+  { kind: "out", text: "▲ Next.js ready on http://localhost:3000" },
+  { kind: "cmd", text: "git push origin main" },
+  { kind: "ok", text: "✔ Deployed · backend + frontend, end to end" },
 ];
 
 /**
@@ -80,7 +80,7 @@ export function Terminal() {
         )}
       </div>
       <p className="sr-only">
-        ddev start, drush generate module, drush en jsonapi, npm run dev — Drupal + Next.js
+        ddev start, drush en jsonapi, npm run dev, git push — fullstack workflow
       </p>
     </div>
   );

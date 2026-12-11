@@ -1,7 +1,7 @@
 {
   "Meta": {
-    "title": "Oscar Cardoso | Drupal & Fullstack Developer",
-    "description": "Blog y portafolio de Oscar Cardoso, Drupal & Fullstack Developer en Ciudad de México. Módulos a la medida, Drupal headless, Next.js y lo que voy aprendiendo en el camino."
+    "title": "Oscar Cardoso | Fullstack Developer",
+    "description": "Blog y portafolio de Oscar Cardoso, desarrollador fullstack. Drupal, PHP, React, Next.js y lo que voy aprendiendo en el camino."
   },
   "Navigation": {
     "home": "Inicio",
@@ -12,19 +12,19 @@
     "language": "Idioma"
   },
   "HomePage": {
-    "badge": "Drupal & Fullstack Developer",
-    "location": "Ciudad de México",
+    "badge": "Fullstack Developer",
     "heroLine1": "Construyo la web",
     "heroLine2": "de punta a punta con",
-    "heroSummary": "Del módulo custom en Drupal a la interfaz en React: diseño, desarrollo y conecto todas las piezas. Aquí escribo sobre lo que aprendo en el camino.",
+    "heroSummary": "Del backend a la interfaz: diseño, desarrollo y conecto todas las piezas con Drupal, PHP, React y Next.js. Aquí escribo sobre lo que aprendo en el camino.",
     "ctaBlog": "Leer el blog",
     "ctaProjects": "Ver proyectos",
-    "role": "Drupal · Fullstack"
+    "role": "Fullstack Developer",
+    "stack": "Tecnologías con las que trabajo"
   },
   "Blog": {
     "eyebrow": "blog",
     "title": "Notas desde el código",
-    "description": "Experiencias reales, aprendizajes y reflexiones sobre Drupal, desarrollo web y la vida como developer.",
+    "description": "Experiencias reales, aprendizajes y reflexiones sobre desarrollo web, tecnología y la vida como developer.",
     "count": "posts",
     "minRead": "min de lectura",
     "read": "Leer",
@@ -35,8 +35,8 @@
     "eyebrow": "lo que hago",
     "title": "Backend sólido, frontend cuidado y todo lo que hay en medio.",
     "drupal": {
-      "title": "Drupal de verdad",
-      "description": "Sitios y plataformas en Drupal 10/11: módulos a la medida, temas en Twig, migraciones de contenido, configuración versionada y arquitectura de contenido pensada para los editores."
+      "title": "Backend & CMS",
+      "description": "Sitios y plataformas con Drupal y PHP: módulos a la medida, temas en Twig, migraciones de contenido, APIs y arquitectura de contenido pensada para quienes lo editan."
     },
     "headless": {
       "title": "Headless & APIs",
@@ -51,19 +51,19 @@
       "description": "DDEV/Docker, Git y despliegues automatizados para que nada se rompa en producción."
     },
     "cms": {
-      "title": "CMS a la medida",
-      "description": "Elijo el CMS que mejor le queda al proyecto, no al revés."
+      "title": "UI / UX",
+      "description": "Interfaces claras, responsivas y con detalle, del diseño en Figma al componente."
     }
   },
   "About": {
     "eyebrow": "sobre mí",
     "title": "Hola, soy Oscar 👋",
-    "sticker": "Drupal ❤️",
-    "p1": "Soy desarrollador fullstack con foco en Drupal, basado en Ciudad de México. Empecé por el frontend y poco a poco me fui metiendo al backend hasta que Drupal se volvió mi casa: me gusta entender cómo funciona todo, desde la base de datos hasta el último pixel.",
+    "sticker": "Code & café ☕",
+    "p1": "Soy desarrollador fullstack. Empecé por el frontend y poco a poco me fui metiendo al backend; hoy trabajo de punta a punta, con Drupal y PHP del lado del servidor y React o Next.js en la interfaz. Me gusta entender cómo funciona todo, desde la base de datos hasta el último pixel.",
     "p2": "En este blog comparto experiencias, aprendizajes y reflexiones basadas en casos reales. Está hecho para developers, entusiastas tech y para quienes disfrutan entender cómo funciona el mundo digital desde dentro.",
     "fact1": {
-      "title": "Drupal + PHP",
-      "text": "Módulos, temas, migraciones y configuración."
+      "title": "Backend",
+      "text": "Drupal, PHP, APIs y bases de datos."
     },
     "fact2": {
       "title": "JS moderno",
@@ -77,7 +77,7 @@
   "Portfolio": {
     "eyebrow": "portafolio",
     "heroTitle": "Cosas que he construido",
-    "heroAbout": "Una selección de proyectos: sitios con Drupal, frontends desacoplados, apps y experimentos.",
+    "heroAbout": "Una selección de proyectos: sitios, frontends desacoplados, apps y experimentos.",
     "projectsTitle": "Proyectos",
     "skillsTitle": "Habilidades técnicas",
     "all": "Todos"
@@ -106,18 +106,18 @@
   },
   "Contact": {
     "eyebrow": "contacto",
-    "title": "¿Tienes un proyecto en Drupal en mente?",
+    "title": "¿Tienes un proyecto en mente?",
     "description": "O solo quieres platicar de código. Escríbeme por correo o búscame en LinkedIn.",
     "button": "Enviar email"
   },
   "Footer": {
-    "description": "Drupal & Fullstack Developer. Construyendo la web desde Ciudad de México.",
+    "description": "Fullstack Developer. Construyendo la web, una pieza a la vez.",
     "copyright": "Todos los derechos reservados."
   },
   "Post": {
     "published": "Publicado",
     "backToPosts": "Regresar al blog",
-    "authorBio": "Drupal & Fullstack Developer en CDMX. Escribo sobre lo que aprendo construyendo la web.",
+    "authorBio": "Desarrollador fullstack. Escribo sobre lo que aprendo construyendo la web.",
     "keepReading": "Sigue leyendo"
   }
 }

@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Terminal } from "./terminal";
 import { GithubIcon, LinkedinIcon } from "./social-icons";
 
 const ease = [0.21, 0.47, 0.32, 0.98] as const;
-const words = ["Drupal", "Next.js", "React", "APIs", "PHP"];
+const words = ["React", "Next.js", "Drupal", "PHP", "APIs"];
 
 function RotatingWord() {
   const [i, setI] = useState(0);
@@ -67,9 +67,6 @@ export function Hero() {
               </span>
               {t("badge")}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5" /> {t("location")}
-            </span>
           </motion.div>
 
           <motion.h1
@@ -89,17 +86,17 @@ export function Hero() {
           <motion.div {...fade(0.45)} className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="/#posts"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30"
+              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30"
             >
               {t("ctaBlog")}
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              <ArrowDown className="h-4 w-4" />
             </Link>
             <Link
               href="/portfolio"
-              className="group inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-6 py-3 font-semibold backdrop-blur transition-all hover:-translate-y-0.5 hover:border-primary/50"
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-6 py-3 font-semibold backdrop-blur transition-all hover:border-primary/50"
             >
               {t("ctaProjects")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
             <div className="ml-1 flex items-center gap-1">
               <a

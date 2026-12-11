@@ -1,21 +1,20 @@
 import { useTranslations } from "next-intl";
-import { Blocks, Cable, MonitorSmartphone, Workflow } from "lucide-react";
+import { Cable, Database, MonitorSmartphone, PenTool, Workflow } from "lucide-react";
 import { Reveal, Spotlight, Stagger, StaggerItem } from "./motion";
-import { DrupalIcon } from "./social-icons";
 import { cn } from "@/utils/cn";
 
 const cards = [
   {
     key: "drupal",
-    icon: DrupalIcon,
-    tags: ["Custom modules", "Twig", "Migrate API", "Config", "Views", "Paragraphs"],
+    icon: Database,
+    tags: ["Drupal", "PHP", "Symfony", "Twig", "MySQL", "APIs"],
     className: "md:col-span-2 md:row-span-2",
     big: true,
   },
   { key: "headless", icon: Cable, tags: ["JSON:API", "GraphQL", "REST"] },
   { key: "frontend", icon: MonitorSmartphone, tags: ["Next.js", "React", "Tailwind"] },
   { key: "devops", icon: Workflow, tags: ["DDEV", "Docker", "CI/CD", "Git"] },
-  { key: "cms", icon: Blocks, tags: ["Sanity", "DatoCMS", "Drupal"] },
+  { key: "cms", icon: PenTool, tags: ["Figma", "Responsive", "Design systems"] },
 ] as const;
 
 export function ServicesBento() {
@@ -45,7 +44,7 @@ export function ServicesBento() {
                   {big && (
                     <>
                       <div className="bg-grid absolute inset-0 opacity-30" aria-hidden />
-                      <DrupalIcon className="absolute -bottom-16 -right-10 h-72 w-72 text-white/10 transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110" />
+                      <Database className="absolute -bottom-14 -right-10 h-72 w-72 text-white/10 transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110" />
                     </>
                   )}
                   <span

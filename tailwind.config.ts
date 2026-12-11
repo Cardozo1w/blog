@@ -89,7 +89,11 @@ const config: Config = {
         },
         marquee: {
           from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
+          to: { transform: "translateX(-100%)" },
+        },
+        "marquee-reverse": {
+          from: { transform: "translateX(-100%)" },
+          to: { transform: "translateX(0)" },
         },
         "pulse-ring": {
           "0%": { transform: "scale(1)", opacity: "0.7" },
@@ -111,7 +115,8 @@ const config: Config = {
       animation: {
         aurora: "aurora 18s ease-in-out infinite",
         "aurora-slow": "aurora 26s ease-in-out infinite reverse",
-        marquee: "marquee 40s linear infinite",
+        marquee: "marquee 70s linear infinite",
+        "marquee-reverse": "marquee-reverse 70s linear infinite",
         "pulse-ring": "pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite",
         blink: "blink 1s step-end infinite",
         float: "float 6s ease-in-out infinite",

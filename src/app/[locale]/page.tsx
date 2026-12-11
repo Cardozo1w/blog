@@ -11,14 +11,18 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 
 export default async function IndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const [posts, t] = await Promise.all([getPosts(locale), getTranslations("Blog")]);
+  const [posts, t, th] = await Promise.all([
+    getPosts(locale),
+    getTranslations("Blog"),
+    getTranslations("HomePage"),
+  ]);
   const [featured, ...rest] = posts;
   const labels = { minRead: t("minRead"), read: t("read"), featured: t("latest") };
 
   return (
     <div className="flex min-h-screen flex-col">
       <Hero />
-      <TechMarquee />
+      <TechMarquee title={th("stack")} />
 
       <section id="posts" className="container py-24 sm:py-32">
         <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">

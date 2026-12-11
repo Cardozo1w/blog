@@ -95,7 +95,7 @@ export function ProjectGrid({ projects, labels }: { projects: Project[]; labels:
                           href={p.projectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-transform hover:scale-[1.03]"
+                          className="inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-85"
                         >
                           {labels.view} <ArrowUpRight className="h-4 w-4" />
                         </a>

@@ -27,11 +27,11 @@ const ContactSection = () => {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${EMAIL}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-drop-900 shadow-xl transition-transform hover:-translate-y-0.5 hover:scale-[1.02]"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-drop-900 shadow-xl transition-colors hover:bg-drop-50"
             >
               <Mail className="h-4 w-4" />
               {t("button")}
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="https://www.linkedin.com/in/oscar2so/"
